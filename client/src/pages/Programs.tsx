@@ -50,14 +50,22 @@ export default function Programs() {
   // Filter programs based on search and filters
   const filteredPrograms = useMemo(() => {
     return programs.filter((program) => {
+      // Helper to safely convert to string
+      const safeString = (value: any): string => {
+        if (value == null) return "";
+        if (typeof value === "string") return value;
+        if (Array.isArray(value)) return value.join(" ");
+        return String(value);
+      };
+
       // Search filter
       const searchLower = searchQuery.toLowerCase();
       const matchesSearch =
         !searchQuery ||
-        program.name.toLowerCase().includes(searchLower) ||
-        program.field.toLowerCase().includes(searchLower) ||
-        program.location.toLowerCase().includes(searchLower) ||
-        program.description.toLowerCase().includes(searchLower);
+        safeString(program.name).toLowerCase().includes(searchLower) ||
+        safeString(program.field).toLowerCase().includes(searchLower) ||
+        safeString(program.location).toLowerCase().includes(searchLower) ||
+        safeString(program.description).toLowerCase().includes(searchLower);
 
       // Grade level filter
       const matchesGrade =
@@ -67,13 +75,13 @@ export default function Programs() {
       // Field filter
       const matchesField =
         filters.field.length === 0 ||
-        filters.field.includes(program.field);
+        filters.field.includes(safeString(program.field));
 
       // Location filter
       const matchesLocation =
         filters.location.length === 0 ||
         filters.location.some((loc) =>
-          program.location.toLowerCase().includes(loc.toLowerCase())
+          safeString(program.location).toLowerCase().includes(loc.toLowerCase())
         );
 
       // Cost filter
@@ -81,7 +89,7 @@ export default function Programs() {
         filters.cost.length === 0 ||
         filters.cost.some((cost) => {
           const costLower = cost.toLowerCase();
-          const programCostLower = program.cost.toLowerCase();
+          const programCostLower = safeString(program.cost).toLowerCase();
           if (costLower === "free") {
             return programCostLower.includes("free") || programCostLower === "$0";
           }
@@ -99,7 +107,7 @@ export default function Programs() {
         filters.duration.length === 0 ||
         !program.duration ||
         filters.duration.some((dur) =>
-          program.duration?.toLowerCase().includes(dur.toLowerCase())
+          safeString(program.duration).toLowerCase().includes(dur.toLowerCase())
         );
 
       return (

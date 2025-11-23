@@ -17,6 +17,16 @@ const fieldColors: Record<string, string> = {
 };
 
 export function ProgramCard({ program }: ProgramCardProps) {
+  // Helper to safely display values
+  const safeDisplay = (value: any): string => {
+    if (value == null) return "";
+    if (typeof value === "string") return value;
+    if (Array.isArray(value)) return value.join(", ");
+    return String(value);
+  };
+
+  const fieldValue = safeDisplay(program.field);
+
   return (
     <Card className="overflow-hidden hover-elevate transition-all h-full flex flex-col" data-testid={`card-program-${program.id}`}>
       {/* Program Image */}
@@ -24,7 +34,7 @@ export function ProgramCard({ program }: ProgramCardProps) {
         <div className="aspect-video w-full overflow-hidden bg-muted">
           <img
             src={program.image}
-            alt={program.name}
+            alt={safeDisplay(program.name)}
             className="w-full h-full object-cover"
             loading="lazy"
           />
@@ -35,37 +45,37 @@ export function ProgramCard({ program }: ProgramCardProps) {
         {/* Field Badge */}
         <div className="mb-3">
           <Badge
-            className={`${fieldColors[program.field] || "bg-gray-100 text-gray-800"} no-default-hover-elevate no-default-active-elevate`}
+            className={`${fieldColors[fieldValue] || "bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200"} no-default-hover-elevate no-default-active-elevate`}
             data-testid={`badge-field-${program.id}`}
           >
-            {program.field}
+            {fieldValue}
           </Badge>
         </div>
 
         {/* Program Name */}
         <h3 className="text-lg font-semibold text-foreground mb-3 line-clamp-2" data-testid={`text-program-name-${program.id}`}>
-          {program.name}
+          {safeDisplay(program.name)}
         </h3>
 
         {/* Meta Information */}
         <div className="space-y-2 mb-3 text-sm text-muted-foreground">
           <div className="flex items-center gap-2">
             <MapPin className="h-4 w-4 flex-shrink-0" />
-            <span className="line-clamp-1" data-testid={`text-location-${program.id}`}>{program.location}</span>
+            <span className="line-clamp-1" data-testid={`text-location-${program.id}`}>{safeDisplay(program.location)}</span>
           </div>
           <div className="flex items-center gap-2">
             <Calendar className="h-4 w-4 flex-shrink-0" />
-            <span className="line-clamp-1" data-testid={`text-dates-${program.id}`}>{program.dates}</span>
+            <span className="line-clamp-1" data-testid={`text-dates-${program.id}`}>{safeDisplay(program.dates)}</span>
           </div>
           <div className="flex items-center gap-2">
             <DollarSign className="h-4 w-4 flex-shrink-0" />
-            <span className="line-clamp-1" data-testid={`text-cost-${program.id}`}>{program.cost}</span>
+            <span className="line-clamp-1" data-testid={`text-cost-${program.id}`}>{safeDisplay(program.cost)}</span>
           </div>
         </div>
 
         {/* Description */}
         <p className="text-sm text-card-foreground line-clamp-2 mb-4 flex-1" data-testid={`text-description-${program.id}`}>
-          {program.description}
+          {safeDisplay(program.description)}
         </p>
       </CardContent>
 
@@ -76,7 +86,7 @@ export function ProgramCard({ program }: ProgramCardProps) {
           className="w-full gap-2"
           data-testid={`button-learn-more-${program.id}`}
         >
-          <a href={program.link} target="_blank" rel="noopener noreferrer">
+          <a href={safeDisplay(program.link)} target="_blank" rel="noopener noreferrer">
             Learn More
             <ExternalLink className="h-4 w-4" />
           </a>
