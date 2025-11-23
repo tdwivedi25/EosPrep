@@ -16,3 +16,32 @@ export const insertUserSchema = createInsertSchema(users).pick({
 
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
+
+// Program types from Airtable
+export interface Program {
+  id: string;
+  name: string;
+  field: string;
+  gradeLevel: string[];
+  location: string;
+  dates: string;
+  cost: string;
+  description: string;
+  link: string;
+  image?: string;
+  duration?: string;
+}
+
+export const programSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  field: z.string(),
+  gradeLevel: z.array(z.string()),
+  location: z.string(),
+  dates: z.string(),
+  cost: z.string(),
+  description: z.string(),
+  link: z.string(),
+  image: z.string().optional(),
+  duration: z.string().optional(),
+});

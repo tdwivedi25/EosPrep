@@ -1,0 +1,99 @@
+import { Link } from "wouter";
+import { Menu, X, User } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useState } from "react";
+
+export function Navbar() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const navLinks = [
+    { name: "Home", path: "/" },
+    { name: "Programs", path: "/" },
+    { name: "Volunteering", path: "/volunteering" },
+    { name: "Test Prep", path: "/test-prep" },
+    { name: "Counseling", path: "/counseling" },
+  ];
+
+  return (
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-card border-b border-card-border">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16">
+          {/* Logo */}
+          <Link href="/" data-testid="link-home">
+            <span className="text-2xl font-bold text-primary cursor-pointer hover-elevate px-2 py-1 rounded-md">
+              EosPrep
+            </span>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center gap-1">
+            {navLinks.map((link) => (
+              <Link key={link.name} href={link.path} data-testid={`link-${link.name.toLowerCase().replace(' ', '-')}`}>
+                <span className="px-4 py-2 text-sm font-medium text-foreground hover-elevate active-elevate-2 rounded-md cursor-pointer transition-colors">
+                  {link.name}
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          {/* User Profile Icon */}
+          <div className="hidden md:flex items-center">
+            <Button
+              size="icon"
+              variant="ghost"
+              className="rounded-full"
+              data-testid="button-user-profile"
+            >
+              <User className="h-5 w-5" />
+            </Button>
+          </div>
+
+          {/* Mobile menu button */}
+          <div className="md:hidden">
+            <Button
+              size="icon"
+              variant="ghost"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              data-testid="button-mobile-menu"
+            >
+              {mobileMenuOpen ? (
+                <X className="h-6 w-6" />
+              ) : (
+                <Menu className="h-6 w-6" />
+              )}
+            </Button>
+          </div>
+        </div>
+
+        {/* Mobile Navigation */}
+        {mobileMenuOpen && (
+          <div className="md:hidden py-4 border-t border-card-border" data-testid="mobile-menu">
+            <div className="flex flex-col gap-2">
+              {navLinks.map((link) => (
+                <Link key={link.name} href={link.path}>
+                  <span
+                    className="block px-4 py-2 text-sm font-medium text-foreground hover-elevate active-elevate-2 rounded-md cursor-pointer"
+                    onClick={() => setMobileMenuOpen(false)}
+                    data-testid={`mobile-link-${link.name.toLowerCase().replace(' ', '-')}`}
+                  >
+                    {link.name}
+                  </span>
+                </Link>
+              ))}
+              <div className="px-4 py-2">
+                <Button
+                  variant="outline"
+                  className="w-full justify-start gap-2"
+                  data-testid="button-mobile-profile"
+                >
+                  <User className="h-4 w-4" />
+                  Profile
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </nav>
+  );
+}
