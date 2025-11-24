@@ -67,15 +67,21 @@ export default function Programs() {
         safeString(program.location).toLowerCase().includes(searchLower) ||
         safeString(program.description).toLowerCase().includes(searchLower);
 
-      // Grade level filter
+      // Grade level filter - handle both string and number comparisons
       const matchesGrade =
         filters.gradeLevel.length === 0 ||
-        filters.gradeLevel.some((grade) => program.gradeLevel.includes(grade));
+        filters.gradeLevel.some((grade) =>
+          program.gradeLevel.some(
+            (pg) => String(pg).toLowerCase() === grade.toLowerCase()
+          )
+        );
 
-      // Field filter
+      // Field filter - case-insensitive
       const matchesField =
         filters.field.length === 0 ||
-        filters.field.includes(safeString(program.field));
+        filters.field.some(
+          (f) => safeString(program.field).toLowerCase() === f.toLowerCase()
+        );
 
       // Location filter
       const matchesLocation =
@@ -84,17 +90,28 @@ export default function Programs() {
           safeString(program.location).toLowerCase().includes(loc.toLowerCase())
         );
 
-      // Cost filter
+      // Cost filter - more flexible matching
       const matchesCost =
         filters.cost.length === 0 ||
         filters.cost.some((cost) => {
           const costLower = cost.toLowerCase();
           const programCostLower = safeString(program.cost).toLowerCase();
           if (costLower === "free") {
-            return programCostLower.includes("free") || programCostLower === "$0";
+            return (
+              programCostLower.includes("free") ||
+              programCostLower === "$0" ||
+              programCostLower === "0" ||
+              programCostLower.trim() === ""
+            );
           }
           if (costLower === "paid") {
-            return !programCostLower.includes("free") && programCostLower !== "$0";
+            return (
+              !programCostLower.includes("free") &&
+              programCostLower !== "$0" &&
+              programCostLower !== "0" &&
+              programCostLower.trim() !== "" &&
+              !programCostLower.includes("scholarship")
+            );
           }
           if (costLower === "scholarship available") {
             return programCostLower.includes("scholarship");
