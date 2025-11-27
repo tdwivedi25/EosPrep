@@ -38,6 +38,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Log first record to debug field names
       if (data.records.length > 0) {
         console.log("First Airtable record fields:", Object.keys(data.records[0].fields));
+        console.log("First record Grade Level value:", JSON.stringify(data.records[0].fields["Grade Level"]));
       }
 
       // Transform Airtable records to Program format
@@ -58,6 +59,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         image: record.fields.Image?.[0]?.url || record.fields.Image || undefined,
         duration: record.fields.Duration || undefined,
       }));
+
+      if (programs.length > 0) {
+        console.log("First program gradeLevel:", JSON.stringify(programs[0].gradeLevel));
+      }
 
       res.json(programs);
     } catch (error) {
