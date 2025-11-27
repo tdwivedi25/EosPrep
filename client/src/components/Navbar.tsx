@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { Menu, X, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
-import logoUrl from "@assets/generated_images/eosprep_college_prep_platform_logo.png";
+import logoUrl from "@assets/Screenshot 2025-11-26 225700_1764226640802.png";
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
