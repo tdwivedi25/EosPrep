@@ -4,17 +4,19 @@ import { Input } from "@/components/ui/input";
 interface HeroSectionProps {
   searchQuery: string;
   onSearchChange: (query: string) => void;
+  title?: string;
+  description?: string;
 }
 
-export function HeroSection({ searchQuery, onSearchChange }: HeroSectionProps) {
+export function HeroSection({ searchQuery, onSearchChange, title = "Summer Program Finder", description = "Find curated summer programs by grade, interest, location, and cost—tailored to your goals and passions." }: HeroSectionProps) {
   return (
     <section className="pt-24 pb-12 px-4">
       <div className="max-w-3xl mx-auto text-center">
         <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-          Summer Program Finder
+          {title}
         </h1>
         <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-          Find curated summer programs by grade, interest, location, and cost—tailored to your goals and passions.
+          {description}
         </p>
 
         {/* Search Bar */}
