@@ -35,6 +35,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const data = await response.json();
 
+      // Log first record to debug field names
+      if (data.records.length > 0) {
+        console.log("First Airtable record fields:", Object.keys(data.records[0].fields));
+      }
+
       // Transform Airtable records to Program format
       const programs: Program[] = data.records.map((record: any) => ({
         id: record.id,
