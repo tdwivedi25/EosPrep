@@ -125,78 +125,16 @@ export default function Counseling() {
     <div className="min-h-screen bg-background">
       <Navbar />
       <HeroSection
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
         title="College Counseling"
         description="Connect with expert college counselors to guide you through essays, applications, and your college journey."
+        showSearch={false}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        {/* Mobile Filters */}
-        <div className="lg:hidden mb-6">
-          <CounselingFilterSidebar
-            filters={filters}
-            onFilterChange={handleFilterChange}
-            onClearAll={handleClearAll}
-            isMobile
-          />
-        </div>
-
-        <div className="flex gap-6">
-          {/* Desktop Sidebar */}
-          <aside className="hidden lg:block flex-shrink-0">
-            <CounselingFilterSidebar
-              filters={filters}
-              onFilterChange={handleFilterChange}
-              onClearAll={handleClearAll}
-            />
-          </aside>
-
-          {/* Main Content */}
-          <main className="flex-1">
-            {/* Results Count */}
-            <div className="mb-6">
-              <p className="text-sm text-muted-foreground" data-testid="text-results-count">
-                {isLoading ? (
-                  "Loading services..."
-                ) : (
-                  `Showing ${filteredPrograms.length} ${filteredPrograms.length === 1 ? "service" : "services"}`
-                )}
-              </p>
-            </div>
-
-            {/* Error State */}
-            {error && (
-              <Alert variant="destructive" className="mb-6">
-                <AlertCircle className="h-4 w-4" />
-                <AlertTitle>Error</AlertTitle>
-                <AlertDescription>
-                  Failed to load college counseling services. Please try again later.
-                </AlertDescription>
-              </Alert>
-            )}
-
-            {/* Programs Grid */}
-            {isLoading ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {[...Array(6)].map((_, i) => (
-                  <ProgramSkeleton key={i} />
-                ))}
-              </div>
-            ) : filteredPrograms.length === 0 ? (
-              <div className="text-center py-12">
-                <p className="text-muted-foreground text-lg" data-testid="text-no-results">
-                  No services found matching your filters. Try adjusting your search or filters.
-                </p>
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {filteredPrograms.map((program) => (
-                  <ProgramCard key={program.id} program={program} />
-                ))}
-              </div>
-            )}
-          </main>
+        <div className="text-center py-12">
+          <p className="text-lg text-muted-foreground" data-testid="text-coming-soon">
+            More info coming soon
+          </p>
         </div>
       </div>
     </div>
