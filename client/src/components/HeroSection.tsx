@@ -14,7 +14,7 @@ export function HeroSection({ searchQuery, onSearchChange }: HeroSectionProps) {
           Find Your Perfect Summer Program
         </h1>
         <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-          Search curated opportunities by grade, interest, location, and cost.
+          Find curated summer programs by grade, interest, location, and cost—tailored to your goals and passions.
         </p>
 
         {/* Search Bar */}
