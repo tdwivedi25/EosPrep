@@ -78,12 +78,9 @@ export function ProgramCard({ program }: ProgramCardProps) {
         {/* Interest (Field) */}
         <div className="mb-4">
           <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Interest</h3>
-          <Badge
-            className={`${fieldColors[fieldValue] || "bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200"} no-default-hover-elevate no-default-active-elevate mt-1`}
-            data-testid={`badge-field-${program.id}`}
-          >
+          <p className="text-sm text-foreground mt-1" data-testid={`text-interest-${program.id}`}>
             {fieldValue}
-          </Badge>
+          </p>
         </div>
 
         {/* Website */}
