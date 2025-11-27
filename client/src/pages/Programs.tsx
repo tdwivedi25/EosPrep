@@ -16,7 +16,6 @@ export default function Programs() {
     field: [],
     location: [],
     cost: [],
-    duration: [],
   });
 
   // Fetch programs from API
@@ -42,7 +41,6 @@ export default function Programs() {
       field: [],
       location: [],
       cost: [],
-      duration: [],
     });
     setSearchQuery("");
   };
@@ -70,11 +68,12 @@ export default function Programs() {
       // Grade level filter - handle both string and number comparisons
       const matchesGrade =
         filters.gradeLevel.length === 0 ||
-        filters.gradeLevel.some((grade) =>
-          program.gradeLevel.some(
-            (pg) => String(pg).toLowerCase() === grade.toLowerCase()
-          )
-        );
+        filters.gradeLevel.some((grade) => {
+          const gradeNum = grade.replace(/\D/g, ""); // Extract number from "9th Grade"
+          return program.gradeLevel.some(
+            (pg) => String(pg).toLowerCase() === gradeNum.toLowerCase()
+          );
+        });
 
       // Field filter - case-insensitive
       const matchesField =
@@ -90,7 +89,7 @@ export default function Programs() {
           safeString(program.location).toLowerCase().includes(loc.toLowerCase())
         );
 
-      // Cost filter - more flexible matching
+      // Cost filter - simple free/paid matching
       const matchesCost =
         filters.cost.length === 0 ||
         filters.cost.some((cost) => {
@@ -106,34 +105,21 @@ export default function Programs() {
           }
           if (costLower === "paid") {
             return (
+              programCostLower.trim() !== "" &&
               !programCostLower.includes("free") &&
               programCostLower !== "$0" &&
-              programCostLower !== "0" &&
-              programCostLower.trim() !== "" &&
-              !programCostLower.includes("scholarship")
+              programCostLower !== "0"
             );
-          }
-          if (costLower === "scholarship available") {
-            return programCostLower.includes("scholarship");
           }
           return false;
         });
-
-      // Duration filter
-      const matchesDuration =
-        filters.duration.length === 0 ||
-        !program.duration ||
-        filters.duration.some((dur) =>
-          safeString(program.duration).toLowerCase().includes(dur.toLowerCase())
-        );
 
       return (
         matchesSearch &&
         matchesGrade &&
         matchesField &&
         matchesLocation &&
-        matchesCost &&
-        matchesDuration
+        matchesCost
       );
     });
   }, [programs, searchQuery, filters]);

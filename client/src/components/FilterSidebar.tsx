@@ -9,7 +9,6 @@ export interface Filters {
   field: string[];
   location: string[];
   cost: string[];
-  duration: string[];
 }
 
 interface FilterSidebarProps {
@@ -20,11 +19,10 @@ interface FilterSidebarProps {
 }
 
 const filterOptions = {
-  gradeLevel: ["9", "10", "11", "12"],
-  field: ["STEM", "Arts", "Leadership", "Research", "Coding"],
-  location: ["Online", "California", "New York", "Massachusetts", "Texas", "International"],
-  cost: ["Free", "Paid", "Scholarship Available"],
-  duration: ["1 Week", "2 Weeks", "Summer"],
+  gradeLevel: ["9th Grade", "10th Grade", "11th Grade", "12th Grade"],
+  field: ["STEM", "Health & Medicine", "Entrepreneurship", "Arts & Humanities", "Social Impact"],
+  location: ["Virtual", "In-Person", "Hybrid"],
+  cost: ["Free", "Paid"],
 };
 
 export function FilterSidebar({ filters, onFilterChange, onClearAll, isMobile = false }: FilterSidebarProps) {
@@ -63,10 +61,9 @@ export function FilterSidebar({ filters, onFilterChange, onClearAll, isMobile = 
             <AccordionContent>
               <div className="space-y-6 pt-4">
                 <FilterGroup title="Grade Level" options={filterOptions.gradeLevel} filterKey="gradeLevel" />
-                <FilterGroup title="Field / Interest" options={filterOptions.field} filterKey="field" />
+                <FilterGroup title="Interest" options={filterOptions.field} filterKey="field" />
                 <FilterGroup title="Location" options={filterOptions.location} filterKey="location" />
                 <FilterGroup title="Cost" options={filterOptions.cost} filterKey="cost" />
-                <FilterGroup title="Duration" options={filterOptions.duration} filterKey="duration" />
                 <Button
                   variant="ghost"
                   onClick={onClearAll}
@@ -88,10 +85,9 @@ export function FilterSidebar({ filters, onFilterChange, onClearAll, isMobile = 
       <h2 className="text-xl font-semibold text-foreground mb-6">Filters</h2>
       <div className="space-y-6">
         <FilterGroup title="Grade Level" options={filterOptions.gradeLevel} filterKey="gradeLevel" />
-        <FilterGroup title="Field / Interest" options={filterOptions.field} filterKey="field" />
+        <FilterGroup title="Interest" options={filterOptions.field} filterKey="field" />
         <FilterGroup title="Location" options={filterOptions.location} filterKey="location" />
         <FilterGroup title="Cost" options={filterOptions.cost} filterKey="cost" />
-        <FilterGroup title="Duration" options={filterOptions.duration} filterKey="duration" />
         <Button
           variant="ghost"
           onClick={onClearAll}
