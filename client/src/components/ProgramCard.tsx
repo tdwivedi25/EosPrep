@@ -42,56 +42,64 @@ export function ProgramCard({ program }: ProgramCardProps) {
       )}
 
       <CardContent className="p-5 flex-1 flex flex-col">
-        {/* Field Badge */}
-        <div className="mb-3">
+        {/* Program Name */}
+        <div className="mb-4">
+          <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Program Name</h3>
+          <p className="text-lg font-semibold text-foreground line-clamp-2 mt-1" data-testid={`text-program-name-${program.id}`}>
+            {safeDisplay(program.name)}
+          </p>
+        </div>
+
+        {/* Grade Level */}
+        <div className="mb-4">
+          <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Grade Level</h3>
+          <p className="text-sm text-foreground mt-1" data-testid={`text-grade-${program.id}`}>
+            {safeDisplay(program.gradeLevel.join(", ") || "Not specified")}
+          </p>
+        </div>
+
+        {/* Cost */}
+        <div className="mb-4">
+          <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Cost</h3>
+          <p className="text-sm text-foreground mt-1" data-testid={`text-cost-${program.id}`}>
+            {safeDisplay(program.cost)}
+          </p>
+        </div>
+
+        {/* Location */}
+        <div className="mb-4">
+          <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Location</h3>
+          <div className="flex items-center gap-2 mt-1">
+            <MapPin className="h-4 w-4 flex-shrink-0 text-muted-foreground" />
+            <span className="text-sm text-foreground" data-testid={`text-location-${program.id}`}>{safeDisplay(program.location)}</span>
+          </div>
+        </div>
+
+        {/* Interest (Field) */}
+        <div className="mb-4">
+          <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Interest</h3>
           <Badge
-            className={`${fieldColors[fieldValue] || "bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200"} no-default-hover-elevate no-default-active-elevate`}
+            className={`${fieldColors[fieldValue] || "bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200"} no-default-hover-elevate no-default-active-elevate mt-1`}
             data-testid={`badge-field-${program.id}`}
           >
             {fieldValue}
           </Badge>
         </div>
 
-        {/* Program Name */}
-        <h3 className="text-lg font-semibold text-foreground mb-3 line-clamp-2" data-testid={`text-program-name-${program.id}`}>
-          {safeDisplay(program.name)}
-        </h3>
-
-        {/* Meta Information */}
-        <div className="space-y-2 mb-3 text-sm text-muted-foreground">
-          <div className="flex items-center gap-2">
-            <MapPin className="h-4 w-4 flex-shrink-0" />
-            <span className="line-clamp-1" data-testid={`text-location-${program.id}`}>{safeDisplay(program.location)}</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Calendar className="h-4 w-4 flex-shrink-0" />
-            <span className="line-clamp-1" data-testid={`text-dates-${program.id}`}>{safeDisplay(program.dates)}</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <DollarSign className="h-4 w-4 flex-shrink-0" />
-            <span className="line-clamp-1" data-testid={`text-cost-${program.id}`}>{safeDisplay(program.cost)}</span>
-          </div>
+        {/* Website */}
+        <div className="flex-1 flex items-end">
+          <Button
+            asChild
+            className="w-full gap-2"
+            data-testid={`button-website-${program.id}`}
+          >
+            <a href={safeDisplay(program.link)} target="_blank" rel="noopener noreferrer">
+              Visit Website
+              <ExternalLink className="h-4 w-4" />
+            </a>
+          </Button>
         </div>
-
-        {/* Description */}
-        <p className="text-sm text-card-foreground line-clamp-2 mb-4 flex-1" data-testid={`text-description-${program.id}`}>
-          {safeDisplay(program.description)}
-        </p>
       </CardContent>
-
-      <CardFooter className="p-5 pt-0">
-        {/* CTA Button */}
-        <Button
-          asChild
-          className="w-full gap-2"
-          data-testid={`button-learn-more-${program.id}`}
-        >
-          <a href={safeDisplay(program.link)} target="_blank" rel="noopener noreferrer">
-            Learn More
-            <ExternalLink className="h-4 w-4" />
-          </a>
-        </Button>
-      </CardFooter>
     </Card>
   );
 }
