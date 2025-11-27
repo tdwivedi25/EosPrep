@@ -44,7 +44,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const programs: Program[] = data.records.map((record: any) => ({
         id: record.id,
         name: record.fields["Program Name"] || record.fields.Name || "",
-        field: record.fields.Field || record.fields.Category || "",
+        field: record.fields.Interest || record.fields.Field || record.fields.Category || "",
         gradeLevel: Array.isArray(record.fields["Grade Level"]) 
           ? record.fields["Grade Level"]
           : record.fields["Grade Level"]
@@ -54,7 +54,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         dates: record.fields.Dates || "",
         cost: record.fields.Cost || "",
         description: record.fields.Description || "",
-        link: record.fields.Link || record.fields.URL || "",
+        link: record.fields.Website || record.fields.Link || record.fields.URL || "",
         image: record.fields.Image?.[0]?.url || record.fields.Image || undefined,
         duration: record.fields.Duration || undefined,
       }));
