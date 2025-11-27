@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { Menu, X, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
+import logoUrl from "@assets/generated_images/eosprep_college_prep_platform_logo.png";
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -20,9 +21,7 @@ export function Navbar() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link href="/" data-testid="link-home">
-            <span className="text-2xl font-bold text-primary cursor-pointer hover-elevate px-2 py-1 rounded-md">
-              EosPrep
-            </span>
+            <img src={logoUrl} alt="EosPrep Logo" className="h-10 w-auto cursor-pointer hover-elevate" />
           </Link>
 
           {/* Desktop Navigation */}
