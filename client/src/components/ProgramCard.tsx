@@ -10,10 +10,10 @@ interface ProgramCardProps {
 
 const fieldColors: Record<string, string> = {
   STEM: "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200",
-  Arts: "bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200",
-  Leadership: "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200",
-  Research: "bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200",
-  Coding: "bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-200",
+  "Health & Medicine": "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200",
+  Entrepreneurship: "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200",
+  "Arts & Humanities": "bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200",
+  "Social Impact": "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200",
 };
 
 export function ProgramCard({ program }: ProgramCardProps) {
