@@ -65,15 +65,14 @@ export default function Programs() {
         safeString(program.location).toLowerCase().includes(searchLower) ||
         safeString(program.description).toLowerCase().includes(searchLower);
 
-      // Grade level filter - handle both string and number comparisons
+      // Grade level filter - direct string comparison
       const matchesGrade =
         filters.gradeLevel.length === 0 ||
-        filters.gradeLevel.some((grade) => {
-          const gradeNum = grade.replace(/\D/g, ""); // Extract number from "9th Grade"
-          return program.gradeLevel.some(
-            (pg) => String(pg).toLowerCase() === gradeNum.toLowerCase()
-          );
-        });
+        filters.gradeLevel.some((grade) =>
+          program.gradeLevel.some(
+            (pg) => String(pg).toLowerCase() === grade.toLowerCase()
+          )
+        );
 
       // Field filter - case-insensitive
       const matchesField =
