@@ -9,10 +9,10 @@ export function Navbar() {
 
   const navLinks = [
     { name: "Home", path: "/" },
-    { name: "Programs", path: "/summer-programs" },
-    { name: "Volunteering", path: "/volunteering" },
+    { name: "Summer Program Finder", path: "/summer-programs" },
+    { name: "Volunteering Hub", path: "/volunteering" },
     { name: "Test Prep", path: "/test-prep" },
-    { name: "Counseling", path: "/counseling" },
+    { name: "College Counseling", path: "/counseling" },
   ];
 
   return (
