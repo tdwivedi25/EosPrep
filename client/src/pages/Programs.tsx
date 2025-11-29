@@ -15,6 +15,7 @@ export default function Programs() {
     gradeLevel: [],
     field: [],
     location: [],
+    state: [],
     cost: [],
   });
 
@@ -34,12 +35,21 @@ export default function Programs() {
     });
   };
 
+  // Handle state filter change
+  const handleStateChange = (state: string) => {
+    setFilters((prev) => ({
+      ...prev,
+      state: prev.state.includes(state) ? [] : [state],
+    }));
+  };
+
   // Clear all filters
   const handleClearAll = () => {
     setFilters({
       gradeLevel: [],
       field: [],
       location: [],
+      state: [],
       cost: [],
     });
     setSearchQuery("");
@@ -81,11 +91,18 @@ export default function Programs() {
           (f) => safeString(program.field).toLowerCase() === f.toLowerCase()
         );
 
-      // Location filter
+      // Location (Mode) filter
       const matchesLocation =
         filters.location.length === 0 ||
         filters.location.some((loc) =>
           safeString(program.location).toLowerCase().includes(loc.toLowerCase())
+        );
+
+      // State filter
+      const matchesState =
+        filters.state.length === 0 ||
+        filters.state.some((s) =>
+          safeString(program.location).toUpperCase().includes(s.toUpperCase())
         );
 
       // Cost filter - simple free/paid matching
@@ -118,6 +135,7 @@ export default function Programs() {
         matchesGrade &&
         matchesField &&
         matchesLocation &&
+        matchesState &&
         matchesCost
       );
     });
@@ -134,6 +152,7 @@ export default function Programs() {
           <FilterSidebar
             filters={filters}
             onFilterChange={handleFilterChange}
+            onStateChange={handleStateChange}
             onClearAll={handleClearAll}
             isMobile
           />
@@ -145,6 +164,7 @@ export default function Programs() {
             <FilterSidebar
               filters={filters}
               onFilterChange={handleFilterChange}
+              onStateChange={handleStateChange}
               onClearAll={handleClearAll}
             />
           </aside>

@@ -3,20 +3,25 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export interface Filters {
   gradeLevel: string[];
   field: string[];
   location: string[];
+  state: string[];
   cost: string[];
 }
 
 interface FilterSidebarProps {
   filters: Filters;
   onFilterChange: (filterType: keyof Filters, value: string) => void;
+  onStateChange: (state: string) => void;
   onClearAll: () => void;
   isMobile?: boolean;
 }
+
+const states = ["AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY"];
 
 const filterOptions = {
   gradeLevel: ["9th Grade", "10th Grade", "11th Grade", "12th Grade"],
@@ -25,7 +30,7 @@ const filterOptions = {
   cost: ["Free", "Paid"],
 };
 
-export function FilterSidebar({ filters, onFilterChange, onClearAll, isMobile = false }: FilterSidebarProps) {
+export function FilterSidebar({ filters, onFilterChange, onStateChange, onClearAll, isMobile = false }: FilterSidebarProps) {
   const FilterGroup = ({ title, options, filterKey }: { title: string; options: string[]; filterKey: keyof Filters }) => (
     <div className="space-y-3">
       <h3 className="text-sm font-semibold text-foreground">{title}</h3>
@@ -63,6 +68,21 @@ export function FilterSidebar({ filters, onFilterChange, onClearAll, isMobile = 
                 <FilterGroup title="Grade Level" options={filterOptions.gradeLevel} filterKey="gradeLevel" />
                 <FilterGroup title="Interest" options={filterOptions.field} filterKey="field" />
                 <FilterGroup title="Mode" options={filterOptions.location} filterKey="location" />
+                <div className="space-y-3">
+                  <h3 className="text-sm font-semibold text-foreground">Location</h3>
+                  <Select value={filters.state[0] || ""} onValueChange={onStateChange}>
+                    <SelectTrigger className="w-full" data-testid="select-state">
+                      <SelectValue placeholder="Select a state" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {states.map((state) => (
+                        <SelectItem key={state} value={state} data-testid={`select-option-${state}`}>
+                          {state}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
                 <FilterGroup title="Cost" options={filterOptions.cost} filterKey="cost" />
                 <Button
                   variant="ghost"
@@ -87,6 +107,21 @@ export function FilterSidebar({ filters, onFilterChange, onClearAll, isMobile = 
         <FilterGroup title="Grade Level" options={filterOptions.gradeLevel} filterKey="gradeLevel" />
         <FilterGroup title="Interest" options={filterOptions.field} filterKey="field" />
         <FilterGroup title="Mode" options={filterOptions.location} filterKey="location" />
+        <div className="space-y-3">
+          <h3 className="text-sm font-semibold text-foreground">Location</h3>
+          <Select value={filters.state[0] || ""} onValueChange={onStateChange}>
+            <SelectTrigger className="w-full" data-testid="select-state">
+              <SelectValue placeholder="Select a state" />
+            </SelectTrigger>
+            <SelectContent>
+              {states.map((state) => (
+                <SelectItem key={state} value={state} data-testid={`select-option-${state}`}>
+                  {state}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
         <FilterGroup title="Cost" options={filterOptions.cost} filterKey="cost" />
         <Button
           variant="ghost"
