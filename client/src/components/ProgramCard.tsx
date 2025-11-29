@@ -50,6 +50,25 @@ export function ProgramCard({ program }: ProgramCardProps) {
           </p>
         </div>
 
+        {/* Description */}
+        <div className="mb-4">
+          <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Description</h3>
+          <p className="text-sm text-foreground mt-1 line-clamp-3" data-testid={`text-description-${program.id}`}>
+            {program.description ? safeDisplay(program.description) : "No description available"}
+          </p>
+        </div>
+
+        {/* Deadline */}
+        <div className="mb-4">
+          <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Deadline</h3>
+          <div className="flex items-center gap-2 mt-1">
+            <Clock className="h-4 w-4 flex-shrink-0 text-muted-foreground" />
+            <span className="text-sm text-foreground" data-testid={`text-deadline-${program.id}`}>
+              {program.dates ? safeDisplay(program.dates) : "No deadline specified"}
+            </span>
+          </div>
+        </div>
+
         {/* Grade Level */}
         <div className="mb-4">
           <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Grade Level</h3>
@@ -82,27 +101,6 @@ export function ProgramCard({ program }: ProgramCardProps) {
             {fieldValue}
           </p>
         </div>
-
-        {/* Description */}
-        {program.description && (
-          <div className="mb-4">
-            <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Description</h3>
-            <p className="text-sm text-foreground mt-1 line-clamp-3" data-testid={`text-description-${program.id}`}>
-              {safeDisplay(program.description)}
-            </p>
-          </div>
-        )}
-
-        {/* Deadline */}
-        {program.dates && (
-          <div className="mb-4">
-            <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Deadline</h3>
-            <div className="flex items-center gap-2 mt-1">
-              <Clock className="h-4 w-4 flex-shrink-0 text-muted-foreground" />
-              <span className="text-sm text-foreground" data-testid={`text-deadline-${program.id}`}>{safeDisplay(program.dates)}</span>
-            </div>
-          </div>
-        )}
 
         {/* Website */}
         <div className="flex-1 flex items-end">
