@@ -62,7 +62,7 @@ export function FilterSidebar({ filters, onFilterChange, onClearAll, isMobile = 
               <div className="space-y-6 pt-4">
                 <FilterGroup title="Grade Level" options={filterOptions.gradeLevel} filterKey="gradeLevel" />
                 <FilterGroup title="Interest" options={filterOptions.field} filterKey="field" />
-                <FilterGroup title="Location" options={filterOptions.location} filterKey="location" />
+                <FilterGroup title="Mode" options={filterOptions.location} filterKey="location" />
                 <FilterGroup title="Cost" options={filterOptions.cost} filterKey="cost" />
                 <Button
                   variant="ghost"
@@ -86,7 +86,7 @@ export function FilterSidebar({ filters, onFilterChange, onClearAll, isMobile = 
       <div className="space-y-6">
         <FilterGroup title="Grade Level" options={filterOptions.gradeLevel} filterKey="gradeLevel" />
         <FilterGroup title="Interest" options={filterOptions.field} filterKey="field" />
-        <FilterGroup title="Location" options={filterOptions.location} filterKey="location" />
+        <FilterGroup title="Mode" options={filterOptions.location} filterKey="location" />
         <FilterGroup title="Cost" options={filterOptions.cost} filterKey="cost" />
         <Button
           variant="ghost"
