@@ -91,11 +91,12 @@ export default function Programs() {
           (f) => safeString(program.field).toLowerCase() === f.toLowerCase()
         );
 
-      // Location (Mode) filter
+      // Location (Mode) filter: prefer explicit `mode`, fallback to `location`
+      const programModeOrLocation = (program as any).mode || program.location;
       const matchesLocation =
         filters.location.length === 0 ||
         filters.location.some((loc) =>
-          safeString(program.location).toLowerCase().includes(loc.toLowerCase())
+          safeString(programModeOrLocation).toLowerCase().includes(loc.toLowerCase())
         );
 
       // State filter
@@ -182,6 +183,13 @@ export default function Programs() {
               </p>
             </div>
 
+            {/* Advisory Note: appears after the search bar and before program cards */}
+            <div className="mb-4">
+              <p className="text-sm text-muted-foreground">
+                <span className="font-semibold">Note:</span> Program details may change over time. Always check the official website for the latest information.
+              </p>
+            </div>
+
             {/* Error State */}
             {error && (
               <Alert variant="destructive" className="mb-6">
@@ -214,7 +222,7 @@ export default function Programs() {
                   </p>
                   <button
                     onClick={handleClearAll}
-                    className="text-primary hover:underline font-medium"
+                    className="bg-[#FFD65A] text-[#1E2A4A] px-3 py-1 rounded-md font-medium hover:opacity-95"
                     data-testid="button-clear-all-empty"
                   >
                     Clear all filters

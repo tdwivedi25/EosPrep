@@ -1,3 +1,12 @@
+import dotenv from "dotenv";
+dotenv.config();
+
+// debug
+console.log("AIRTABLE_BASE_ID:", process.env.AIRTABLE_BASE_ID);
+console.log("AIRTABLE_ACCESS_TOKEN:", process.env.AIRTABLE_ACCESS_TOKEN);
+console.log("AIRTABLE_TABLE_NAME:", process.env.AIRTABLE_TABLE_NAME);
+
+
 import fs from "node:fs";
 import path from "node:path";
 import { type Server } from "node:http";

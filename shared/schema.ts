@@ -24,6 +24,7 @@ export interface Program {
   field: string;
   gradeLevel: string[];
   location: string;
+  mode?: string;
   dates: string;
   cost: string;
   description: string;
@@ -43,5 +44,6 @@ export const programSchema = z.object({
   description: z.string(),
   link: z.string(),
   image: z.string().optional(),
+  mode: z.string().optional(),
   duration: z.string().optional(),
 });

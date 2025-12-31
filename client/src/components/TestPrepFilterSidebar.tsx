@@ -6,8 +6,6 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 
 export interface TestPrepFilters {
   testType: string[];
-  format: string[];
-  location: string[];
   cost: string[];
 }
 
@@ -19,9 +17,7 @@ interface TestPrepFilterSidebarProps {
 }
 
 const filterOptions = {
-  testType: ["SAT", "ACT", "AP", "Subject Tests"],
-  format: ["Self-Paced", "Group Classes", "Private Tutoring", "Hybrid"],
-  location: ["Virtual", "In-Person", "Hybrid"],
+  testType: ["SAT", "AP", "PSAT", "ACT"],
   cost: ["Free", "Paid"],
 };
 
@@ -61,13 +57,11 @@ export function TestPrepFilterSidebar({ filters, onFilterChange, onClearAll, isM
             <AccordionContent>
               <div className="space-y-6 pt-4">
                 <FilterGroup title="Test Type" options={filterOptions.testType} filterKey="testType" />
-                <FilterGroup title="Format" options={filterOptions.format} filterKey="format" />
-                <FilterGroup title="Location" options={filterOptions.location} filterKey="location" />
                 <FilterGroup title="Cost" options={filterOptions.cost} filterKey="cost" />
                 <Button
                   variant="ghost"
                   onClick={onClearAll}
-                  className="w-full text-muted-foreground hover:text-foreground"
+                  className="w-full bg-[#FFD65A] text-[#1E2A4A] hover:opacity-95"
                   data-testid="button-clear-filters"
                 >
                   Clear All Filters
@@ -85,13 +79,11 @@ export function TestPrepFilterSidebar({ filters, onFilterChange, onClearAll, isM
       <h2 className="text-xl font-semibold text-foreground mb-6">Filters</h2>
       <div className="space-y-6">
         <FilterGroup title="Test Type" options={filterOptions.testType} filterKey="testType" />
-        <FilterGroup title="Format" options={filterOptions.format} filterKey="format" />
-        <FilterGroup title="Location" options={filterOptions.location} filterKey="location" />
         <FilterGroup title="Cost" options={filterOptions.cost} filterKey="cost" />
         <Button
           variant="ghost"
           onClick={onClearAll}
-          className="w-full text-muted-foreground hover:text-foreground"
+          className="w-full bg-[#FFD65A] text-[#1E2A4A] hover:opacity-95"
           data-testid="button-clear-filters"
         >
           Clear All Filters

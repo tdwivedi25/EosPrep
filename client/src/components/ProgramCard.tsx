@@ -1,11 +1,12 @@
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ExternalLink, MapPin, Calendar, DollarSign, Clock } from "lucide-react";
+import { ExternalLink, MapPin } from "lucide-react";
 import type { Program } from "@shared/schema";
 
 interface ProgramCardProps {
   program: Program;
+  hideMeta?: boolean;
 }
 
 const fieldColors: Record<string, string> = {
@@ -16,7 +17,7 @@ const fieldColors: Record<string, string> = {
   "Social Impact": "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200",
 };
 
-export function ProgramCard({ program }: ProgramCardProps) {
+export function ProgramCard({ program, hideMeta = false }: ProgramCardProps) {
   // Helper to safely display values
   const safeDisplay = (value: any): string => {
     if (value == null) return "";
@@ -58,24 +59,17 @@ export function ProgramCard({ program }: ProgramCardProps) {
           </p>
         </div>
 
-        {/* Deadline */}
-        <div className="mb-4">
-          <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Deadline</h3>
-          <div className="flex items-center gap-2 mt-1">
-            <Clock className="h-4 w-4 flex-shrink-0 text-muted-foreground" />
-            <span className="text-sm text-foreground" data-testid={`text-deadline-${program.id}`}>
-              {program.dates ? safeDisplay(program.dates) : "No deadline specified"}
-            </span>
-          </div>
-        </div>
+        {/* Deadline removed per UI update */}
 
         {/* Grade Level */}
-        <div className="mb-4">
-          <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Grade Level</h3>
-          <p className="text-sm text-foreground mt-1" data-testid={`text-grade-${program.id}`}>
-            {safeDisplay(program.gradeLevel.join(", ") || "Not specified")}
-          </p>
-        </div>
+        {!hideMeta && (
+          <div className="mb-4">
+            <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Grade Level</h3>
+            <p className="text-sm text-foreground mt-1" data-testid={`text-grade-${program.id}`}>
+              {safeDisplay(program.gradeLevel.join(", ") || "Not specified")}
+            </p>
+          </div>
+        )}
 
         {/* Cost */}
         <div className="mb-4">
@@ -86,13 +80,25 @@ export function ProgramCard({ program }: ProgramCardProps) {
         </div>
 
         {/* Location */}
-        <div className="mb-4">
-          <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Location</h3>
-          <div className="flex items-center gap-2 mt-1">
-            <MapPin className="h-4 w-4 flex-shrink-0 text-muted-foreground" />
-            <span className="text-sm text-foreground" data-testid={`text-location-${program.id}`}>{safeDisplay(program.location)}</span>
+        {!hideMeta && (
+          <div className="mb-4">
+            <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Location</h3>
+            <div className="flex items-center gap-2 mt-1">
+              <MapPin className="h-4 w-4 flex-shrink-0 text-muted-foreground" />
+              <span className="text-sm text-foreground" data-testid={`text-location-${program.id}`}>{safeDisplay(program.location)}</span>
+            </div>
           </div>
-        </div>
+        )}
+
+        {/* Mode */}
+        {program.mode && (
+          <div className="mb-4">
+            <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Mode</h3>
+            <div className="flex items-center gap-2 mt-1">
+              <span className="text-sm text-foreground" data-testid={`text-mode-${program.id}`}>{safeDisplay(program.mode)}</span>
+            </div>
+          </div>
+        )}
 
         {/* Interest (Field) */}
         <div className="mb-4">
@@ -106,7 +112,7 @@ export function ProgramCard({ program }: ProgramCardProps) {
         <div className="flex-1 flex items-end">
           <Button
             asChild
-            className="w-full gap-2"
+            className="w-full gap-2 bg-[#2F6DEB] text-white hover:opacity-95"
             data-testid={`button-website-${program.id}`}
           >
             <a href={safeDisplay(program.link)} target="_blank" rel="noopener noreferrer">

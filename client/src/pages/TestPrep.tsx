@@ -13,8 +13,6 @@ export default function TestPrep() {
   const [searchQuery, setSearchQuery] = useState("");
   const [filters, setFilters] = useState<TestPrepFilters>({
     testType: [],
-    format: [],
-    location: [],
     cost: [],
   });
 
@@ -38,8 +36,6 @@ export default function TestPrep() {
   const handleClearAll = () => {
     setFilters({
       testType: [],
-      format: [],
-      location: [],
       cost: [],
     });
     setSearchQuery("");
@@ -65,25 +61,11 @@ export default function TestPrep() {
         safeString(program.location).toLowerCase().includes(searchLower) ||
         safeString(program.description).toLowerCase().includes(searchLower);
 
-      // Test type filter - case-insensitive
+      // Test type filter - case-insensitive (match against `field`)
       const matchesTestType =
         filters.testType.length === 0 ||
-        filters.testType.some(
-          (f) => safeString(program.field).toLowerCase() === f.toLowerCase()
-        );
-
-      // Format filter - case-insensitive
-      const matchesFormat =
-        filters.format.length === 0 ||
-        filters.format.some((fmt) =>
-          safeString(program.field).toLowerCase().includes(fmt.toLowerCase())
-        );
-
-      // Location filter
-      const matchesLocation =
-        filters.location.length === 0 ||
-        filters.location.some((loc) =>
-          safeString(program.location).toLowerCase().includes(loc.toLowerCase())
+        filters.testType.some((f) =>
+          safeString(program.field).toLowerCase().includes(f.toLowerCase())
         );
 
       // Cost filter - simple free/paid matching
@@ -111,13 +93,7 @@ export default function TestPrep() {
           return false;
         });
 
-      return (
-        matchesSearch &&
-        matchesTestType &&
-        matchesFormat &&
-        matchesLocation &&
-        matchesCost
-      );
+      return matchesSearch && matchesTestType && matchesCost;
     });
   }, [programs, searchQuery, filters]);
 
@@ -126,15 +102,93 @@ export default function TestPrep() {
       <Navbar />
       <HeroSection
         title="Test Prep Hub"
-        description="Find test prep resources by exam type, format, and location—build your confidence and boost your scores."
+        description="Find trusted SAT, ACT, and AP prep tools—all in one place. We link you to top free and paid platforms to help you study smarter."
         showSearch={false}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <div className="text-center py-12">
-          <p className="text-lg text-muted-foreground" data-testid="text-coming-soon">
-            More info coming soon
-          </p>
+        {/* Mobile Filters */}
+        <div className="lg:hidden mb-6">
+          <TestPrepFilterSidebar
+            filters={filters}
+            onFilterChange={handleFilterChange}
+            onClearAll={handleClearAll}
+            isMobile
+          />
+        </div>
+
+        <div className="flex gap-6">
+          {/* Desktop Sidebar */}
+          <aside className="hidden lg:block flex-shrink-0">
+            <TestPrepFilterSidebar
+              filters={filters}
+              onFilterChange={handleFilterChange}
+              onClearAll={handleClearAll}
+            />
+          </aside>
+
+          {/* Main Content */}
+          <main className="flex-1">
+            {/* Results Count */}
+            <div className="mb-6">
+              <p className="text-sm text-muted-foreground" data-testid="text-results-count">
+                {isLoading ? (
+                  "Loading resources..."
+                ) : (
+                  `Showing ${filteredPrograms.length} ${filteredPrograms.length === 1 ? "resource" : "resources"}`
+                )}
+              </p>
+            </div>
+
+            {/* Advisory Note: similar to Programs page */}
+            <div className="mb-4">
+              <p className="text-sm text-muted-foreground">
+                <span className="font-semibold">Note:</span> Test prep details may change. Always visit the official website for the most up-to-date information.
+              </p>
+            </div>
+
+            {/* Error State */}
+            {error && (
+              <div className="mb-6">
+                <p className="text-sm text-destructive">Failed to load resources.</p>
+              </div>
+            )}
+
+            {/* Loading State */}
+            {isLoading && (
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {[...Array(6)].map((_, i) => (
+                  <ProgramSkeleton key={i} />
+                ))}
+              </div>
+            )}
+
+            {/* Empty State */}
+            {!isLoading && !error && filteredPrograms.length === 0 && (
+              <div className="text-center py-16" data-testid="empty-state">
+                <div className="max-w-md mx-auto">
+                  <h3 className="text-xl font-semibold text-foreground mb-2">No resources found</h3>
+                  <p className="text-muted-foreground mb-6">Try adjusting your filters or search query to find more resources.</p>
+                  <button
+                    onClick={handleClearAll}
+                    className="bg-[#FFD65A] text-[#1E2A4A] px-3 py-1 rounded-md font-medium hover:opacity-95"
+                    data-testid="button-clear-all-empty"
+                  >
+                    Clear all filters
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Resource Grid */}
+            {!isLoading && !error && filteredPrograms.length > 0 && (
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {filteredPrograms.map((program) => (
+                  <ProgramCard key={program.id} program={program} hideMeta />
+                ))}
+              </div>
+            )}
+          </main>
         </div>
       </div>
     </div>

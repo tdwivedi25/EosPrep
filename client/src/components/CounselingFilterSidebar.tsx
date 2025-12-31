@@ -67,7 +67,7 @@ export function CounselingFilterSidebar({ filters, onFilterChange, onClearAll, i
                 <Button
                   variant="ghost"
                   onClick={onClearAll}
-                  className="w-full text-muted-foreground hover:text-foreground"
+                  className="w-full bg-[#FFD65A] text-[#1E2A4A] hover:opacity-95"
                   data-testid="button-clear-filters"
                 >
                   Clear All Filters
@@ -91,7 +91,7 @@ export function CounselingFilterSidebar({ filters, onFilterChange, onClearAll, i
         <Button
           variant="ghost"
           onClick={onClearAll}
-          className="w-full text-muted-foreground hover:text-foreground"
+          className="w-full bg-[#FFD65A] text-[#1E2A4A] hover:opacity-95"
           data-testid="button-clear-filters"
         >
           Clear All Filters
