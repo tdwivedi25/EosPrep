@@ -75,13 +75,17 @@ export default function Programs() {
         safeString(program.location).toLowerCase().includes(searchLower) ||
         safeString(program.description).toLowerCase().includes(searchLower);
 
-      // Grade level filter - direct string comparison
+      // Grade level filter - handle missing/non-array gradeLevel safely
+      const programGradeLevels: string[] = Array.isArray(program.gradeLevel)
+        ? program.gradeLevel.map((g) => String(g))
+        : program.gradeLevel
+        ? [String(program.gradeLevel)]
+        : [];
+
       const matchesGrade =
         filters.gradeLevel.length === 0 ||
         filters.gradeLevel.some((grade) =>
-          program.gradeLevel.some(
-            (pg) => String(pg).toLowerCase() === grade.toLowerCase()
-          )
+          programGradeLevels.some((pg) => pg.toLowerCase() === grade.toLowerCase())
         );
 
       // Field filter - case-insensitive

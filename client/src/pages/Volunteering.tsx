@@ -65,13 +65,17 @@ export default function Volunteering() {
         safeString(program.location).toLowerCase().includes(searchLower) ||
         safeString(program.description).toLowerCase().includes(searchLower);
 
-      // Age filter - direct string comparison
+      // Age filter - handle missing/non-array gradeLevel safely
+      const programGradeLevels: string[] = Array.isArray(program.gradeLevel)
+        ? program.gradeLevel.map((g) => String(g))
+        : program.gradeLevel
+        ? [String(program.gradeLevel)]
+        : [];
+
       const matchesAge =
         filters.age.length === 0 ||
         filters.age.some((age) =>
-          program.gradeLevel.some(
-            (pg) => String(pg).toLowerCase() === age.toLowerCase()
-          )
+          programGradeLevels.some((pg) => pg.toLowerCase() === age.toLowerCase())
         );
 
       // Cause filter - case-insensitive

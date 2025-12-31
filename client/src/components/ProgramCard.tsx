@@ -66,8 +66,10 @@ export function ProgramCard({ program, hideMeta = false }: ProgramCardProps) {
           <div className="mb-4">
             <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Grade Level</h3>
             <p className="text-sm text-foreground mt-1" data-testid={`text-grade-${program.id}`}>
-              {safeDisplay(program.gradeLevel.join(", ") || "Not specified")}
-            </p>
+                  {Array.isArray(program.gradeLevel)
+                    ? program.gradeLevel.join(", ") || "Not specified"
+                    : safeDisplay(program.gradeLevel) || "Not specified"}
+                </p>
           </div>
         )}
 
