@@ -29,7 +29,15 @@ export const getQueryFn: <T>(options: {
 }) => QueryFunction<T> =
   ({ on401: unauthorizedBehavior }) =>
   async ({ queryKey }) => {
-    const res = await fetch(queryKey.join("/") as string, {
+    // Support Netlify Functions: map /api/<name> -> /.netlify/functions/<name>
+    const rawPath = queryKey.join("/") as string; // e.g. "/api/programs"
+    let url = rawPath;
+    if (rawPath.startsWith("/api/")) {
+      const fnPath = rawPath.replace(/^\/api\//, "");
+      url = `/.netlify/functions/${fnPath}`; // /.netlify/functions/programs
+    }
+
+    const res = await fetch(url, {
       credentials: "include",
     });
 
