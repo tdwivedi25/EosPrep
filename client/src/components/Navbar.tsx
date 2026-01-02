@@ -88,17 +88,17 @@ export function Navbar() {
 
                         <div className="mt-4 space-y-3">
                           <div>
-                            <Input
-                              placeholder="Full name"
-                              value={name}
-                              onChange={(e) => setName(e.target.value)}
-                              aria-label="Name"
-                            />
+                              <Input
+                                placeholder="Name"
+                                value={name}
+                                onChange={(e) => setName(e.target.value)}
+                                aria-label="Name"
+                              />
                           </div>
 
                           <div>
                             <Input
-                              placeholder="you@school.edu"
+                              placeholder="Email"
                               value={email}
                               onChange={(e) => setEmail(e.target.value)}
                               aria-label="Email"
@@ -131,7 +131,7 @@ export function Navbar() {
                               <Button variant="ghost">Cancel</Button>
                             </DialogClose>
                             <Button
-                              onClick={() => {
+                              onClick={async () => {
                                 if (!name || !name.trim()) {
                                   toast({ title: "Enter your name" });
                                   return;
@@ -140,13 +140,29 @@ export function Navbar() {
                                   toast({ title: "Enter a valid email" });
                                   return;
                                 }
-                                // Local acknowledgement (no backend persistence yet).
-                                const gradeText = grade ? ` (Grade: ${grade})` : "";
-                                toast({ title: "Subscribed", description: `Thanks for subscribing, ${name}${gradeText}!` });
-                                setEmail("");
-                                setName("");
-                                setGrade(null);
-                                setSubscribeOpen(false);
+
+                                try {
+                                  const resp = await fetch("/api/subscribers", {
+                                    method: "POST",
+                                    headers: { "Content-Type": "application/json" },
+                                    body: JSON.stringify({ name: name.trim(), email: email.trim(), grade }),
+                                  });
+
+                                  if (!resp.ok) {
+                                    const body = await resp.json().catch(() => ({}));
+                                    toast({ title: "Subscription failed", description: body?.error || resp.statusText });
+                                    return;
+                                  }
+
+                                  toast({ title: "Subscribed", description: `Thanks for subscribing, ${name}!` });
+                                  setEmail("");
+                                  setName("");
+                                  setGrade(null);
+                                  setSubscribeOpen(false);
+                                } catch (err) {
+                                  console.error("Subscribe error:", err);
+                                  toast({ title: "Subscription failed", description: "Network error" });
+                                }
                               }}
                             >
                               Subscribe

@@ -237,6 +237,141 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Subscribers POST endpoint - store subscriber info into Airtable
+  app.post("/api/subscribers", async (req, res) => {
+    try {
+      const baseId = process.env.AIRTABLE_BASE_ID;
+      const accessTokenRaw = process.env.AIRTABLE_ACCESS_TOKEN ?? process.env.AIRTABLE_API_KEY;
+      const accessToken = accessTokenRaw?.trim();
+      const tableName = process.env.AIRTABLE_SUBSCRIBERS_TABLE_NAME || "Subscribers";
+      const tableId = process.env.AIRTABLE_SUBSCRIBERS_TABLE_ID || process.env.AIRTABLE_SUBSCRIBERS_TABLE || "";
+
+      if (!baseId || !accessToken) {
+        return res.status(500).json({ error: "Airtable configuration missing. Please set AIRTABLE_BASE_ID and AIRTABLE_ACCESS_TOKEN." });
+      }
+
+      const { name, email, grade } = req.body || {};
+
+      if (!name || !email) {
+        return res.status(400).json({ error: "Missing required fields: name and email" });
+      }
+
+      const tableIdentifier = tableId && tableId.trim().length > 0 ? tableId.trim() : tableName;
+      const airtableUrlBase = `https://api.airtable.com/v0/${baseId}/${encodeURIComponent(tableIdentifier)}`;
+
+      // Try to detect existing field names in the subscribers table (case-insensitive match)
+      let availableFields: string[] = [];
+      try {
+        const sampleResp = await fetch(`${airtableUrlBase}?maxRecords=1`, {
+          headers: { Authorization: `Bearer ${accessToken}` },
+        });
+        if (sampleResp.ok) {
+          const sampleJson = await sampleResp.json().catch(() => undefined);
+          if (sampleJson?.records?.[0]?.fields) {
+            availableFields = Object.keys(sampleJson.records[0].fields || {});
+            console.log("Detected subscriber table fields:", availableFields);
+          }
+        } else {
+          const txt = await sampleResp.text().catch(() => undefined);
+          console.warn("Could not fetch sample record for subscribers table:", sampleResp.status, txt);
+        }
+      } catch (e) {
+        console.warn("Error fetching sample subscriber record:", e);
+      }
+
+      const findField = (terms: string[]) => {
+        const lower = availableFields.map((f) => f.toLowerCase());
+        for (const t of terms) {
+          const idx = lower.findIndex((f) => f.includes(t));
+          if (idx >= 0) return availableFields[idx];
+        }
+        return undefined;
+      };
+
+      const nameField = findField(["name", "full name", "full"]) || "Name";
+      const emailField = findField(["email"]) || "Email";
+      const gradeField = findField(["grade"]) || "Grade";
+
+      const fieldsToSend: Record<string, any> = {};
+      fieldsToSend[nameField] = name;
+      fieldsToSend[emailField] = email;
+      if (grade) fieldsToSend[gradeField] = grade;
+
+      const payload = { fields: fieldsToSend };
+      console.log("Creating subscriber", { tableIdentifier, airtableUrlBase, payload });
+
+      const response = await fetch(airtableUrlBase, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const respText = await response.text().catch(() => undefined);
+      let respJson: any = undefined;
+      try {
+        respJson = respText ? JSON.parse(respText) : undefined;
+      } catch (e) {
+        // ignore JSON parse errors
+      }
+
+      if (!response.ok) {
+        console.error("Airtable create subscriber error:", response.status, response.statusText, respText || "");
+        return res.status(response.status).json({ error: response.statusText, details: respJson || respText });
+      }
+
+      console.log("Airtable subscriber created:", respJson);
+      res.status(201).json({ ok: true, record: respJson });
+    } catch (error) {
+      console.error("Error creating subscriber:", error);
+      res.status(500).json({ error: "Failed to create subscriber" });
+    }
+  });
+
+  // Diagnostic route: list subscribers from Airtable to verify access
+  app.get("/api/subscribers", async (_req, res) => {
+    try {
+      const baseId = process.env.AIRTABLE_BASE_ID;
+      const accessTokenRaw = process.env.AIRTABLE_ACCESS_TOKEN ?? process.env.AIRTABLE_API_KEY;
+      const accessToken = accessTokenRaw?.trim();
+      const tableName = process.env.AIRTABLE_SUBSCRIBERS_TABLE_NAME || "Subscribers";
+      const tableId = process.env.AIRTABLE_SUBSCRIBERS_TABLE_ID || process.env.AIRTABLE_SUBSCRIBERS_TABLE || "";
+
+      if (!baseId || !accessToken) {
+        return res.status(500).json({ error: "Airtable configuration missing. Please set AIRTABLE_BASE_ID and AIRTABLE_ACCESS_TOKEN." });
+      }
+
+      const tableIdentifier = tableId && tableId.trim().length > 0 ? tableId.trim() : tableName;
+      const airtableUrl = `https://api.airtable.com/v0/${baseId}/${encodeURIComponent(tableIdentifier)}`;
+
+      console.log(`Fetching subscribers from Airtable table: ${tableIdentifier}`);
+
+      const response = await fetch(airtableUrl, {
+        headers: { Authorization: `Bearer ${accessToken}` },
+      });
+
+      const text = await response.text().catch(() => undefined);
+      let data: any = undefined;
+      try {
+        data = text ? JSON.parse(text) : undefined;
+      } catch (e) {
+        data = undefined;
+      }
+
+      if (!response.ok) {
+        console.error("Airtable subscribers fetch error:", response.status, response.statusText, text || "");
+        return res.status(response.status).json({ error: response.statusText, details: data || text });
+      }
+
+      res.json({ ok: true, records: data?.records || [] });
+    } catch (err) {
+      console.error("Error fetching subscribers:", err);
+      res.status(500).json({ error: "Failed to fetch subscribers" });
+    }
+  });
+
   const httpServer = createServer(app);
 
   return httpServer;

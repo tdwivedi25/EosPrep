@@ -61,6 +61,12 @@ export default function SuggestProgram() {
         showSearch={false}
       />
 
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-4 text-sm text-muted-foreground">
+          <p>Submissions are reviewed before appearing on EosPrep.</p>
+          <p>We verify links, relevance, and clarity to keep resources accurate and useful.</p>
+        </div>
+
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <Card className="p-6">
           <form onSubmit={handleSubmit}>
@@ -115,9 +121,11 @@ export default function SuggestProgram() {
               <div className="pt-4">
                 <Button type="submit">Submit Suggestion</Button>
               </div>
+              <p className="text-sm text-muted-foreground mt-3">Submitting does not guarantee publication.</p>
             </div>
           </form>
         </Card>
+      </div>
       </div>
     </div>
   );
