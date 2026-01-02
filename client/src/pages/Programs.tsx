@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
@@ -23,6 +23,15 @@ export default function Programs() {
   const { data: programs = [], isLoading, error } = useQuery<Program[]>({
     queryKey: ["/api/programs"],
   });
+
+  // DEBUG: log programs and any errors to help diagnose missing cards in production
+  useEffect(() => {
+    console.debug("[Programs] fetched programs:", programs);
+  }, [programs]);
+
+  useEffect(() => {
+    if (error) console.error("[Programs] fetch error:", error);
+  }, [error]);
 
   // Handle filter changes
   const handleFilterChange = (filterType: keyof Filters, value: string) => {

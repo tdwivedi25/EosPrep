@@ -130,6 +130,8 @@ export default function Counseling() {
         showSearch={false}
       />
 
+      
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <div className="text-center py-12">
           <p className="text-lg text-muted-foreground" data-testid="text-coming-soon">

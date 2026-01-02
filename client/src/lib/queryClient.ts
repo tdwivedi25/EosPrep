@@ -29,17 +29,11 @@ export const getQueryFn: <T>(options: {
 }) => QueryFunction<T> =
   ({ on401: unauthorizedBehavior }) =>
   async ({ queryKey }) => {
-    // Support Netlify Functions: map /api/<name> -> /.netlify/functions/<name>
+    // Request the API path directly (e.g. "/api/programs").
+    // This avoids Netlify-specific function mapping and connects to the
+    // server's API routes in both local and production setups.
     const rawPath = queryKey.join("/") as string; // e.g. "/api/programs"
-    let url = rawPath;
-    if (rawPath.startsWith("/api/")) {
-      const fnPath = rawPath.replace(/^\/api\//, "");
-      url = `/.netlify/functions/${fnPath}`; // /.netlify/functions/programs
-    }
-
-    const res = await fetch(url, {
-      credentials: "include",
-    });
+    const res = await fetch(rawPath, { credentials: "include" });
 
     if (unauthorizedBehavior === "returnNull" && res.status === 401) {
       return null;

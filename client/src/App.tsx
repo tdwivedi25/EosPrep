@@ -8,6 +8,7 @@ import Programs from "@/pages/Programs";
 import Volunteering from "@/pages/Volunteering";
 import TestPrep from "@/pages/TestPrep";
 import Counseling from "@/pages/Counseling";
+import SuggestProgram from "@/pages/SuggestProgram";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -17,6 +18,7 @@ function Router() {
       <Route path="/summer-programs" component={Programs} />
       <Route path="/volunteering" component={Volunteering} />
       <Route path="/test-prep" component={TestPrep} />
+      <Route path="/suggest" component={SuggestProgram} />
       <Route path="/counseling" component={Counseling} />
       <Route component={NotFound} />
     </Switch>

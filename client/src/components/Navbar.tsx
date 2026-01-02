@@ -2,11 +2,28 @@ import { Link, useLocation } from "wouter";
 import { Menu, X, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
+import { Input } from "@/components/ui/input";
+import {
+  Dialog,
+  DialogTrigger,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+  DialogClose,
+} from "@/components/ui/dialog";
+import { useToast } from "@/hooks/use-toast";
 import logoUrl from "@assets/generated_images/logo.png";
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [location] = useLocation();
+  const [subscribeOpen, setSubscribeOpen] = useState(false);
+  const [email, setEmail] = useState("");
+  const [name, setName] = useState("");
+  const [grade, setGrade] = useState<string | null>(null);
+  const { toast } = useToast();
 
   const navLinks = [
     { name: "Home", path: "/" },
@@ -14,18 +31,19 @@ export function Navbar() {
     { name: "Test Prep", path: "/test-prep" },
     { name: "Volunteering Hub", path: "/volunteering" },
     { name: "College Counseling", path: "/counseling" },
+    { name: "Suggest a Program", path: "/suggest" },
   ];
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 top-navbar border-b border-card-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex items-center justify-between h-24">
           {/* Logo */}
           <Link href="/" data-testid="link-home">
             <img
               src={logoUrl}
               alt="EosPrep Logo"
-              className="h-12 md:h-16 w-auto cursor-pointer hover-elevate mt-1"
+              className="h-14 md:h-20 w-auto cursor-pointer hover-elevate mt-1"
             />
           </Link>
 
@@ -39,12 +57,106 @@ export function Navbar() {
               const activeClass = isActive ? " underline decoration-indigo-500 decoration-2 underline-offset-8" : "";
 
               return (
-                <Link
-                  key={link.name}
-                  href={link.path}
-                  data-testid={`link-${link.name.toLowerCase().replace(" ", "-")}`}>
-                  <span className={base + activeClass}>{link.name}</span>
-                </Link>
+                <>
+                  <Link
+                    key={link.name}
+                    href={link.path}
+                    data-testid={`link-${link.name.toLowerCase().replace(" ", "-")}`}>
+                    <span className={base + activeClass}>{link.name}</span>
+                  </Link>
+
+                  {link.name === "Suggest a Program" && (
+                    <Dialog open={subscribeOpen} onOpenChange={setSubscribeOpen}>
+                      <DialogTrigger asChild>
+                        <Button
+                          key={`${link.name}-subscribe`}
+                          variant="ghost"
+                          className="ml-2 bg-[#FFD65A] text-[#1E2A4A] hover:opacity-95"
+                          data-testid="button-subscribe"
+                        >
+                          Subscribe
+                        </Button>
+                      </DialogTrigger>
+
+                      <DialogContent>
+                        <DialogHeader>
+                          <DialogTitle>Stay in the loop with EosPrep</DialogTitle>
+                          <DialogDescription>
+                            Get notified when we add new programs, resources, and features. No spam
+                          </DialogDescription>
+                        </DialogHeader>
+
+                        <div className="mt-4 space-y-3">
+                          <div>
+                            <Input
+                              placeholder="Full name"
+                              value={name}
+                              onChange={(e) => setName(e.target.value)}
+                              aria-label="Name"
+                            />
+                          </div>
+
+                          <div>
+                            <Input
+                              placeholder="you@school.edu"
+                              value={email}
+                              onChange={(e) => setEmail(e.target.value)}
+                              aria-label="Email"
+                            />
+                          </div>
+
+                          <fieldset className="mt-2">
+                            <legend className="text-sm font-medium text-muted-foreground">Grade (optional)</legend>
+                            <div className="flex gap-3 mt-2">
+                              {['9','10','11','12'].map((g) => (
+                                <label key={g} className="inline-flex items-center gap-2">
+                                  <input
+                                    type="radio"
+                                    name="subscribe-grade"
+                                    value={g}
+                                    checked={grade === g}
+                                    onChange={() => setGrade(g)}
+                                    className="accent-indigo-600"
+                                  />
+                                  <span className="text-sm">{g}</span>
+                                </label>
+                              ))}
+                            </div>
+                          </fieldset>
+                        </div>
+
+                        <DialogFooter>
+                          <div className="flex w-full justify-end gap-2">
+                            <DialogClose asChild>
+                              <Button variant="ghost">Cancel</Button>
+                            </DialogClose>
+                            <Button
+                              onClick={() => {
+                                if (!name || !name.trim()) {
+                                  toast({ title: "Enter your name" });
+                                  return;
+                                }
+                                if (!email || !email.includes("@")) {
+                                  toast({ title: "Enter a valid email" });
+                                  return;
+                                }
+                                // Local acknowledgement (no backend persistence yet).
+                                const gradeText = grade ? ` (Grade: ${grade})` : "";
+                                toast({ title: "Subscribed", description: `Thanks for subscribing, ${name}${gradeText}!` });
+                                setEmail("");
+                                setName("");
+                                setGrade(null);
+                                setSubscribeOpen(false);
+                              }}
+                            >
+                              Subscribe
+                            </Button>
+                          </div>
+                        </DialogFooter>
+                      </DialogContent>
+                    </Dialog>
+                  )}
+                </>
               );
             })}
           </div>

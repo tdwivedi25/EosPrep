@@ -179,6 +179,64 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Suggestions POST endpoint - store submitted suggestions into Airtable
+  app.post("/api/suggestions", async (req, res) => {
+    try {
+      const baseId = process.env.AIRTABLE_BASE_ID;
+      const accessTokenRaw = process.env.AIRTABLE_ACCESS_TOKEN ?? process.env.AIRTABLE_API_KEY;
+      const accessToken = accessTokenRaw?.trim();
+      const tableName = process.env.AIRTABLE_SUGGESTIONS_TABLE_NAME || "Suggestions";
+      // Support multiple possible env var names for the submissions table id
+      const tableId = process.env.AIRTABLE_SUGGESTIONS_TABLE_ID || process.env.AIRTABLE_SUBMISSION_TABLE_ID || process.env.AIRTABLE_SUBMISSIONS_TABLE_ID || "tblaZPYULiTTghY2Y";
+
+      if (!baseId || !accessToken) {
+        return res.status(500).json({ error: "Airtable configuration missing. Please set AIRTABLE_BASE_ID and AIRTABLE_ACCESS_TOKEN." });
+      }
+
+      const { name, category, website, grades, submitterName, submitterEmail } = req.body || {};
+
+      if (!name || !category) {
+        return res.status(400).json({ error: "Missing required fields: name and category" });
+      }
+
+      const tableIdentifier = tableId && tableId.trim().length > 0 ? tableId.trim() : tableName;
+      const airtableUrl = `https://api.airtable.com/v0/${baseId}/${encodeURIComponent(tableIdentifier)}`;
+
+      const payload = {
+        fields: {
+          "Program Name": name,
+          "Category": category,
+          "Website link": (req.body.websiteLink as string) || "",
+          // Airtable 'Grade Level' expects a single value in this base; send as comma-separated string
+          "Grade Level": Array.isArray(grades) ? grades.join(", ") : (grades ? String(grades) : ""),
+          "Submitted By": submitterName || "",
+          "Contact Email": submitterEmail || "",
+        },
+      };
+
+      const response = await fetch(airtableUrl, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) {
+        const bodyText = await response.text().catch(() => undefined);
+        console.error("Airtable create error:", response.status, response.statusText, bodyText || "");
+        return res.status(response.status).json({ error: response.statusText, details: bodyText });
+      }
+
+      const data = await response.json();
+      res.status(201).json({ ok: true, record: data });
+    } catch (error) {
+      console.error("Error creating suggestion:", error);
+      res.status(500).json({ error: "Failed to create suggestion" });
+    }
+  });
+
   const httpServer = createServer(app);
 
   return httpServer;
