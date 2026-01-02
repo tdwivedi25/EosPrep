@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
+import { useToast } from "@/hooks/use-toast";
 import { Card } from "@/components/ui/card";
 
 export default function SuggestProgram() {
@@ -25,6 +26,13 @@ export default function SuggestProgram() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (submitterEmail && !emailRegex.test(submitterEmail)) {
+      setSubmitting(false);
+      const { toast } = useToast();
+      toast({ title: "Enter a valid email" });
+      return;
+    }
     try {
       const resp = await fetch("/api/suggestions", {
         method: "POST",
@@ -62,9 +70,9 @@ export default function SuggestProgram() {
       />
 
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-4 text-sm text-muted-foreground">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-lg md:text-xl font-medium text-muted-foreground">
           <p>Submissions are reviewed before appearing on EosPrep.</p>
-          <p>We verify links, relevance, and clarity to keep resources accurate and useful.</p>
+          <p className="mt-2">We verify links, relevance, and clarity to keep resources accurate and useful.</p>
         </div>
 
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">

@@ -132,11 +132,12 @@ export function Navbar() {
                             </DialogClose>
                             <Button
                               onClick={async () => {
+                                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
                                 if (!name || !name.trim()) {
                                   toast({ title: "Enter your name" });
                                   return;
                                 }
-                                if (!email || !email.includes("@")) {
+                                if (!email || !emailRegex.test(email)) {
                                   toast({ title: "Enter a valid email" });
                                   return;
                                 }
@@ -148,6 +149,22 @@ export function Navbar() {
                                     body: JSON.stringify({ name: name.trim(), email: email.trim(), grade }),
                                   });
 
+                                  if (!resp.ok) {
+                                    const body = await resp.json().catch(() => ({}));
+                                    toast({ title: "Subscription failed", description: body?.error || resp.statusText });
+                                    return;
+                                  }
+
+                                  toast({ title: "Subscribed", description: `Thanks for subscribing, ${name}!` });
+                                  setEmail("");
+                                  setName("");
+                                  setGrade(null);
+                                  setSubscribeOpen(false);
+                                } catch (err) {
+                                  console.error("Subscribe error:", err);
+                                  toast({ title: "Subscription failed", description: "Network error" });
+                                }
+                              }}
                                   if (!resp.ok) {
                                     const body = await resp.json().catch(() => ({}));
                                     toast({ title: "Subscription failed", description: body?.error || resp.statusText });

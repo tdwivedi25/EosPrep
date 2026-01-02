@@ -10,6 +10,7 @@ import TestPrep from "@/pages/TestPrep";
 import Counseling from "@/pages/Counseling";
 import SuggestProgram from "@/pages/SuggestProgram";
 import NotFound from "@/pages/not-found";
+import Footer from "@/components/Footer";
 
 function Router() {
   return (
@@ -31,6 +32,7 @@ function App() {
       <TooltipProvider>
         <Toaster />
         <Router />
+        <Footer />
       </TooltipProvider>
     </QueryClientProvider>
   );
