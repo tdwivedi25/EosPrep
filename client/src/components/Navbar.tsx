@@ -165,22 +165,6 @@ export function Navbar() {
                                   toast({ title: "Subscription failed", description: "Network error" });
                                 }
                               }}
-                                  if (!resp.ok) {
-                                    const body = await resp.json().catch(() => ({}));
-                                    toast({ title: "Subscription failed", description: body?.error || resp.statusText });
-                                    return;
-                                  }
-
-                                  toast({ title: "Subscribed", description: `Thanks for subscribing, ${name}!` });
-                                  setEmail("");
-                                  setName("");
-                                  setGrade(null);
-                                  setSubscribeOpen(false);
-                                } catch (err) {
-                                  console.error("Subscribe error:", err);
-                                  toast({ title: "Subscription failed", description: "Network error" });
-                                }
-                              }}
                             >
                               Subscribe
                             </Button>
