@@ -43,8 +43,8 @@ Discover summer programs, test prep, volunteering opportunities, and college cou
           <div className="text-center">
             <h4 className="text-xl font-semibold">Our Mission</h4>
             <p className="mt-2 text-lg text-muted-foreground max-w-3xl mx-auto">
-              To support students in their college prep journey by consolidating academic, testing, and planning
-              resources in one place.
+              "To support students in their college prep journey by consolidating academic, testing, and planning
+              resources in one place."
             </p>
           </div>
         </div>
