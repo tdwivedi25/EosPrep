@@ -1,6 +1,7 @@
 import { useState, useMemo, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Navbar } from "@/components/Navbar";
+import { motion, useReducedMotion } from "framer-motion";
 import { HeroSection } from "@/components/HeroSection";
 import { FilterSidebar, type Filters } from "@/components/FilterSidebar";
 import { ProgramCard } from "@/components/ProgramCard";
@@ -158,7 +159,7 @@ export default function Programs() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <HeroSection searchQuery={searchQuery} onSearchChange={setSearchQuery} />
+      <HeroSection searchQuery={searchQuery} onSearchChange={setSearchQuery} showSearch={false} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         {/* Mobile Filters */}
@@ -187,21 +188,32 @@ export default function Programs() {
           <main className="flex-1">
             {/* Results Count */}
             <div className="mb-6">
-              <p className="text-sm text-muted-foreground" data-testid="text-results-count">
+              <motion.p
+                className="text-sm text-muted-foreground"
+                data-testid="text-results-count"
+                initial={useReducedMotion() ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: useReducedMotion() ? 0 : 0.32, ease: 'easeOut' }}
+              >
                 {isLoading ? (
                   "Loading programs..."
                 ) : (
                   `Showing ${filteredPrograms.length} ${filteredPrograms.length === 1 ? "program" : "programs"}`
                 )}
-              </p>
+              </motion.p>
             </div>
 
             {/* Advisory Note: appears after the search bar and before program cards */}
-            <div className="mb-4">
+            <motion.div
+              className="mb-4"
+              initial={useReducedMotion() ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: useReducedMotion() ? 0 : 0.32, ease: 'easeOut', delay: 0.02 }}
+            >
               <p className="text-sm text-muted-foreground">
                 <span className="font-semibold">Note:</span> Program details may change over time. Always check the official website for the latest information.
               </p>
-            </div>
+            </motion.div>
 
             {/* Error State */}
             {error && (
@@ -233,13 +245,7 @@ export default function Programs() {
                   <p className="text-muted-foreground mb-6">
                     Try adjusting your filters or search query to find more programs.
                   </p>
-                  <button
-                    onClick={handleClearAll}
-                    className="bg-[#FFD65A] text-[#1E2A4A] px-3 py-1 rounded-md font-medium hover:opacity-95"
-                    data-testid="button-clear-all-empty"
-                  >
-                    Clear all filters
-                  </button>
+                  {/* Clear button intentionally removed from empty state */}
                 </div>
               </div>
             )}

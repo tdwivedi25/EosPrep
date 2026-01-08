@@ -78,14 +78,15 @@ export default function SuggestProgram() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <Card className="p-6">
           <form onSubmit={handleSubmit}>
+            <p className="text-sm text-muted-foreground mb-4">* = required</p>
             <div className="space-y-4">
               <div>
-                <Label>Program / Event Name</Label>
+                <Label>Program / Event Name <span className="text-red-600 ml-1">*</span></Label>
                 <Input value={name} onChange={(e) => setName(e.target.value)} required />
               </div>
 
               <div>
-                <Label className="mb-2 block">Category</Label>
+                <Label className="mb-2 block">Category <span className="text-red-600 ml-1">*</span></Label>
                 <Select value={category} onValueChange={(v) => setCategory(v)}>
                   <SelectTrigger>
                     <SelectValue placeholder="Select a category" />
@@ -100,22 +101,22 @@ export default function SuggestProgram() {
               </div>
 
               <div>
-                <Label>Website link</Label>
+                <Label>Website link <span className="text-red-600 ml-1">*</span></Label>
                 <Input type="url" value={websiteLink} onChange={(e) => setWebsiteLink(e.target.value)} />
               </div>
 
               <div>
-                <Label>Submitted By (your name)</Label>
+                <Label>Submitted By (your name) <span className="text-red-600 ml-1">*</span></Label>
                 <Input value={submitterName} onChange={(e) => setSubmitterName(e.target.value)} />
               </div>
 
               <div>
-                <Label>Email for further information</Label>
+                <Label>Email for further information <span className="text-red-600 ml-1">*</span></Label>
                 <Input type="email" value={submitterEmail} onChange={(e) => setSubmitterEmail(e.target.value)} />
               </div>
 
               <div>
-                <Label className="mb-2 block">Who is this for? (grades 9–12)</Label>
+                <Label className="mb-2 block">Who is this for? (grades 9–12) <span className="text-red-600 ml-1">*</span></Label>
                 <div className="flex items-center gap-4">
                   {['9','10','11','12'].map((g) => (
                     <label key={g} className="inline-flex items-center gap-2">
@@ -129,7 +130,7 @@ export default function SuggestProgram() {
               <div className="pt-4">
                 <Button type="submit">Submit Suggestion</Button>
               </div>
-              <p className="text-sm text-muted-foreground mt-3">Submitting does not guarantee publication.</p>
+              <p className="text-sm text-muted-foreground mt-3">Submission does not guarantee publication.</p>
             </div>
           </form>
         </Card>

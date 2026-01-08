@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, MapPin } from "lucide-react";
 import type { Program } from "@shared/schema";
+import { motion, useReducedMotion } from "framer-motion";
 
 interface ProgramCardProps {
   program: Program;
@@ -28,8 +29,23 @@ export function ProgramCard({ program, hideMeta = false }: ProgramCardProps) {
 
   const fieldValue = safeDisplay(program.field);
 
+  const reduceMotion = useReducedMotion();
+  const initial = reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 };
+  const whileInView = reduceMotion ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 };
+  const whileHover = reduceMotion ? undefined : { scale: 1.02 };
+  const transition = reduceMotion ? { duration: 0 } : { duration: 0.35, ease: "easeOut" };
+
   return (
-    <Card className="overflow-hidden hover-elevate transition-all h-full flex flex-col" data-testid={`card-program-${program.id}`}>
+    <motion.div
+      className="overflow-hidden hover-elevate transition-all h-full flex flex-col"
+      data-testid={`card-program-${program.id}`}
+      initial={initial}
+      whileInView={whileInView}
+      viewport={{ once: true, amount: 0.15 }}
+      whileHover={whileHover}
+      transition={transition}
+    >
+      <Card>
       {/* Program Image */}
       {program.image && (
         <div className="aspect-video w-full overflow-hidden bg-muted">
@@ -124,6 +140,7 @@ export function ProgramCard({ program, hideMeta = false }: ProgramCardProps) {
           </Button>
         </div>
       </CardContent>
-    </Card>
+      </Card>
+    </motion.div>
   );
 }
