@@ -45,8 +45,8 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="max-w-3xl mx-auto text-center">
           <div className="mb-4">
-            <h3 className="text-lg font-semibold">Stay in the loop</h3>
-            <p className="text-sm text-muted-foreground">Get notified when we add new programs, resources, and features.</p>
+            <h3 className="text-lg font-semibold">Join the Insider list</h3>
+            <p className="text-sm text-foreground">Be the first to hear about new programs, resources, and features</p>
           </div>
 
           <form className="grid grid-cols-1 md:grid-cols-4 gap-3 items-center" onSubmit={handleSubscribe}>
