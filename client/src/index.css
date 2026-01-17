@@ -175,6 +175,11 @@
 }
 
 @layer base {
+  /* Responsive root font-size so rem-based sizing scales across devices */
+  html {
+    font-size: clamp(14px, 1.2vw + 12px, 18px);
+    -webkit-text-size-adjust: 100%;
+  }
   * {
     @apply border-border;
   }
