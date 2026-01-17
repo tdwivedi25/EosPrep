@@ -15,17 +15,13 @@ Discover summer programs, test prep, volunteering opportunities, and college cou
         showSearch={false}
       />
       
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
         <div className="flex flex-col md:flex-row items-center justify-center gap-8">
           <div className="md:w-auto w-full flex items-center justify-center">
             <div className="max-w-md">
               <h3 className="text-2xl font-semibold text-center">What is EosPrep?</h3>
-              <p className="mt-3 text-lg text-muted-foreground text-left">
-                Today's students are juggling SAT/ACT prep, volunteering opportunities, summer program searches,
-                and the college application process—often with limited guidance. EosPrep is a free, student-led
-                platform designed to help high schoolers navigate the ambiguous and overwhelming college
-                preparation process. With a suite of integrated tools and curated resources, students can
-                manage every step of their college journey from one centralized hub.
+              <p className="mt-3 text-base sm:text-lg text-muted-foreground text-left">
+                EosPrep, named for "Eos," meaning "dawn," is a free, student-led platform that helps high schoolers begin their college-prep journey with clarity and a fresh start. Today’s students juggle SAT/ACT prep, volunteering, summer program searches, and applications, often with limited guidance, and EosPrep brings curated resources and practical tools together in one hub so students can plan, discover, and move forward with confidence.
               </p>
             </div>
           </div>
@@ -54,12 +50,12 @@ Discover summer programs, test prep, volunteering opportunities, and college cou
         <div className="max-w-4xl mx-auto">
           <div className="flex justify-center">
             <div className="flex flex-col md:flex-row items-center md:items-stretch justify-center gap-4">
-              <div className="max-w-md h-full flex flex-col justify-center order-1">
-                <h4 className="text-xl font-semibold text-center md:text-left">Why EosPrep?</h4>
-                <ul className="mt-3 text-lg text-muted-foreground list-disc list-inside space-y-2 text-center md:text-left">
-                  <li>Centralized Resources: Access test prep, summer programs, volunteering, and college guidance all in one place.</li>
-                  <li>Time-Saving: Stop hunting across websites—find curated resources quickly and efficiently.</li>
-                  <li>Student-Focused: Built by students for students, designed to match real high school needs.</li>
+              <div className="max-w-md mx-auto h-full flex flex-col justify-center order-1 text-center">
+                <h4 className="text-xl font-semibold">Why EosPrep?</h4>
+                <ul className="mt-3 text-lg text-muted-foreground list-disc list-inside space-y-2 text-left mx-auto">
+                  <li><strong>Centralized Resources</strong>: Access test prep, summer programs, volunteering, and college guidance all in one place.</li>
+                  <li><strong>Time-Saving</strong>: Stop hunting across websites, find curated resources quickly and efficiently.</li>
+                  <li><strong>Student-Focused</strong>: Built by students for students, designed to match real high school needs.</li>
                 </ul>
               </div>
 
@@ -73,8 +69,8 @@ Discover summer programs, test prep, volunteering opportunities, and college cou
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
-        <div className="text-center mt-2 mb-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4">
+        <div className="text-center mt-2 mb-4">
           <h2 className="text-2xl font-semibold">Get Started</h2>
           <div className="mt-4 flex flex-col sm:flex-row justify-center gap-4 px-4">
             <Link href="/summer-programs" className="w-full sm:w-auto">
@@ -92,7 +88,7 @@ Discover summer programs, test prep, volunteering opportunities, and college cou
         </div>
       </div>
       
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
         {/* Logo removed per request */}
       </div>
     </div>
