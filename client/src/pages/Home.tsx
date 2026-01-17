@@ -20,7 +20,7 @@ Discover summer programs, test prep, volunteering opportunities, and college cou
           <div className="md:w-auto w-full flex items-center justify-center">
             <div className="max-w-md">
               <h3 className="text-2xl font-semibold text-center">What is EosPrep?</h3>
-              <p className="mt-3 text-base sm:text-lg text-muted-foreground text-left">
+              <p className="mt-3 text-lg text-muted-foreground text-left">
                 Today's students are juggling SAT/ACT prep, volunteering opportunities, summer program searches,
                 and the college application process—often with limited guidance. EosPrep is a free, student-led
                 platform designed to help high schoolers navigate the ambiguous and overwhelming college
@@ -52,21 +52,22 @@ Discover summer programs, test prep, volunteering opportunities, and college cou
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div className="max-w-4xl mx-auto">
-          <div className="flex justify-end">
-            <div className="flex items-stretch">
-              <img
-                src="/Compass.png"
-                alt="Compass icon"
-                className="max-w-xs w-auto h-auto object-contain mr-4 bg-transparent"
-              />
-              <div className="max-w-md h-full flex flex-col justify-center">
-                <h4 className="text-xl font-semibold text-center">Why EosPrep?</h4>
-                <ul className="mt-3 text-base sm:text-lg text-muted-foreground list-disc list-inside space-y-2 text-left">
+          <div className="flex justify-center">
+            <div className="flex flex-col md:flex-row items-center md:items-stretch justify-center gap-4">
+              <div className="max-w-md h-full flex flex-col justify-center order-1">
+                <h4 className="text-xl font-semibold text-center md:text-left">Why EosPrep?</h4>
+                <ul className="mt-3 text-lg text-muted-foreground list-disc list-inside space-y-2 text-center md:text-left">
                   <li>Centralized Resources: Access test prep, summer programs, volunteering, and college guidance all in one place.</li>
                   <li>Time-Saving: Stop hunting across websites—find curated resources quickly and efficiently.</li>
                   <li>Student-Focused: Built by students for students, designed to match real high school needs.</li>
                 </ul>
               </div>
+
+              <img
+                src="/Compass.png"
+                alt="Compass icon"
+                className="max-w-xs w-auto h-auto object-contain mt-4 md:mt-0 order-2 bg-transparent"
+              />
             </div>
           </div>
         </div>
