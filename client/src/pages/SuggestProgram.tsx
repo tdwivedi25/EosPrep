@@ -117,9 +117,9 @@ export default function SuggestProgram() {
 
               <div>
                 <Label className="mb-2 block">Who is this for? (grades 9–12) <span className="text-red-600 ml-1">*</span></Label>
-                <div className="flex items-center gap-4">
+                <div className="flex flex-wrap items-center gap-4">
                   {['9','10','11','12'].map((g) => (
-                    <label key={g} className="inline-flex items-center gap-2">
+                    <label key={g} className="inline-flex items-center gap-2 w-1/2 sm:w-auto">
                       <Checkbox checked={grades.includes(g)} onCheckedChange={() => toggleGrade(g)} />
                       <span className="text-sm">Grade {g}</span>
                     </label>
