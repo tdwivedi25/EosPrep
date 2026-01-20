@@ -1,0 +1,54 @@
+modules = ["nodejs-20", "web", "postgresql-16"]
+run = "npm run dev"
+hidden = [".config", ".git", "generated-icon.png", "node_modules", "dist"]
+
+[nix]
+channel = "stable-24_05"
+
+[deployment]
+deploymentTarget = "autoscale"
+build = ["npm", "run", "build"]
+run = ["npm", "run", "start"]
+
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+[[ports]]
+localPort = 40413
+externalPort = 3000
+
+[[ports]]
+localPort = 46599
+externalPort = 3001
+
+[env]
+PORT = "5000"
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Start application"
+
+[[workflows.workflow]]
+name = "Start application"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm run dev"
+waitForPort = 5000
+
+[userenv]
+
+[userenv.shared]
+AIRTABLE_BASE_ID = "app6n4B8Q5y2Natv6"
+AIRTABLE_TABLE_NAME = "tblL6SMB9pODR9lck"
+AIRTABLE_ACCESS_TOKEN = "pat9n9hI0utmx5RM8.59112793d441808acceaa472eb6981392c59de183bf12a0068b31e1720972b6f"
