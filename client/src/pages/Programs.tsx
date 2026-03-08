@@ -228,7 +228,7 @@ export default function Programs() {
 
             {/* Loading State */}
             {isLoading && (
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 gap-6">
                 {[...Array(6)].map((_, i) => (
                   <ProgramSkeleton key={i} />
                 ))}
@@ -252,7 +252,7 @@ export default function Programs() {
 
             {/* Program Grid */}
             {!isLoading && !error && filteredPrograms.length > 0 && (
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 gap-6">
                 {filteredPrograms.map((program) => (
                   <ProgramCard key={program.id} program={program} />
                 ))}

@@ -49,22 +49,21 @@ export function TestPrepFilterSidebar({ filters, onFilterChange, onClearAll, isM
   if (isMobile) {
     return (
       <div className="px-4 mb-6">
-        <div className="flex items-center justify-between mb-3">
-          <h3 className="text-base font-semibold">Filters</h3>
-          <Button
-            variant="ghost"
-            onClick={onClearAll}
-            className="bg-[#FFD65A] text-[#1E2A4A] hover:opacity-95"
-            data-testid="button-clear-filters"
-          >
-            Clear all
-          </Button>
-        </div>
         <Accordion type="single" collapsible className="w-full">
           <AccordionItem value="filters">
-            <AccordionTrigger className="sr-only" data-testid="accordion-filters">
-              Toggle filters
-            </AccordionTrigger>
+            <div className="flex items-center justify-between mb-3">
+              <AccordionTrigger className="text-base font-semibold underline cursor-pointer" data-testid="accordion-filters">
+                Filters
+              </AccordionTrigger>
+              <Button
+                variant="ghost"
+                onClick={onClearAll}
+                className="bg-[#FFD65A] text-[#1E2A4A] hover:opacity-95"
+                data-testid="button-clear-filters"
+              >
+                Clear all
+              </Button>
+            </div>
             <AccordionContent>
               <div className="space-y-6 pt-4">
                 <FilterGroup title="Test Type" options={filterOptions.testType} filterKey="testType" />

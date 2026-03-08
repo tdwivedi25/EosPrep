@@ -1,9 +1,9 @@
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ExternalLink, MapPin } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { ExternalLink } from "lucide-react";
 import type { Program } from "@shared/schema";
-import { motion, useReducedMotion } from "framer-motion";
+// Removed framer-motion to disable card animations
 
 interface ProgramCardProps {
   program: Program;
@@ -29,42 +29,44 @@ export function ProgramCard({ program, hideMeta = false }: ProgramCardProps) {
 
   const fieldValue = safeDisplay(program.field);
 
-  const reduceMotion = useReducedMotion();
-  const initial = reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 };
-  const whileInView = reduceMotion ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 };
-  const whileHover = reduceMotion ? undefined : { scale: 1.02 };
-  const transition = reduceMotion ? { duration: 0 } : { duration: 0.35, ease: "easeOut" };
-
   return (
-    <motion.div
-      className="overflow-hidden hover-elevate transition-all h-full flex flex-col"
-      data-testid={`card-program-${program.id}`}
-      initial={initial}
-      whileInView={whileInView}
-      viewport={{ once: true, amount: 0.15 }}
-      whileHover={whileHover}
-      transition={transition}
-    >
-      <Card>
-      {/* Program Image */}
-      {program.image && (
-        <div className="aspect-video w-full overflow-hidden bg-muted">
-          <img
-            src={program.image}
-            alt={safeDisplay(program.name)}
-            className="w-full h-full object-cover"
-            loading="lazy"
-          />
-        </div>
-      )}
-
-      <CardContent className="p-5 flex-1 flex flex-col">
-        {/* Program Name */}
-        <div className="mb-4">
-          <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Program Name</h3>
+    <div className="overflow-hidden h-full flex" data-testid={`card-program-${program.id}`}>
+      <Card className="w-full">
+        <div className="flex flex-col md:flex-row h-full">
+          {/* Program Image */}
+          {program.image && (
+            <div className="w-full md:w-48 lg:w-56 h-48 md:h-auto overflow-hidden bg-muted flex-shrink-0">
+              <img
+                src={program.image}
+                alt={safeDisplay(program.name)}
+                className="w-full h-full object-cover"
+                loading="lazy"
+              />
+            </div>
+          )}
+          <CardContent className="p-5 flex-1 flex flex-col">
+        {/* Organization Name */}
+        <div className="mb-3">
+          <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Organization</h3>
           <p className="text-lg font-semibold text-foreground line-clamp-2 mt-1" data-testid={`text-program-name-${program.id}`}>
             {safeDisplay(program.name)}
           </p>
+
+          {/* Test type / Field badge */}
+          {fieldValue && (
+            <div className="mt-2">
+              <Badge variant="secondary" data-testid={`badge-field-${program.id}`}>{fieldValue}</Badge>
+            </div>
+          )}
+
+          {/* Grade level badges */}
+          {Array.isArray(program.gradeLevel) && program.gradeLevel.length > 0 && (
+            <div className="mt-3 flex flex-wrap gap-2">
+              {program.gradeLevel.map((g) => (
+                <Badge key={String(g)} variant="secondary">{String(g)}</Badge>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Description */}
@@ -74,39 +76,6 @@ export function ProgramCard({ program, hideMeta = false }: ProgramCardProps) {
             {program.description ? safeDisplay(program.description) : "No description available"}
           </p>
         </div>
-
-        {/* Deadline removed per UI update */}
-
-        {/* Grade Level */}
-        {!hideMeta && (
-          <div className="mb-4">
-            <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Grade Level</h3>
-            <p className="text-sm text-foreground mt-1" data-testid={`text-grade-${program.id}`}>
-                  {Array.isArray(program.gradeLevel)
-                    ? program.gradeLevel.join(", ") || "Not specified"
-                    : safeDisplay(program.gradeLevel) || "Not specified"}
-                </p>
-          </div>
-        )}
-
-        {/* Cost */}
-        <div className="mb-4">
-          <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Cost</h3>
-          <p className="text-sm text-foreground mt-1" data-testid={`text-cost-${program.id}`}>
-            {safeDisplay(program.cost)}
-          </p>
-        </div>
-
-        {/* Location */}
-        {!hideMeta && (
-          <div className="mb-4">
-            <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Location</h3>
-            <div className="flex items-center gap-2 mt-1">
-              <MapPin className="h-4 w-4 flex-shrink-0 text-muted-foreground" />
-              <span className="text-sm text-foreground" data-testid={`text-location-${program.id}`}>{safeDisplay(program.location)}</span>
-            </div>
-          </div>
-        )}
 
         {/* Mode */}
         {program.mode && (
@@ -118,15 +87,7 @@ export function ProgramCard({ program, hideMeta = false }: ProgramCardProps) {
           </div>
         )}
 
-        {/* Interest (Field) */}
-        <div className="mb-4">
-          <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Interest</h3>
-          <p className="text-sm text-foreground mt-1" data-testid={`text-interest-${program.id}`}>
-            {fieldValue}
-          </p>
-        </div>
-
-        {/* Website */}
+        {/* Website Button */}
         <div className="flex-1 flex items-end">
           <Button
             asChild
@@ -140,7 +101,8 @@ export function ProgramCard({ program, hideMeta = false }: ProgramCardProps) {
           </Button>
         </div>
       </CardContent>
+        </div>
       </Card>
-    </motion.div>
+    </div>
   );
 }

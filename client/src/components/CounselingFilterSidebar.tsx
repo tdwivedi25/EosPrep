@@ -50,53 +50,81 @@ export function CounselingFilterSidebar({ filters, onFilterChange, onClearAll, i
     </div>
   );
 
-  if (isMobile) {
-    return (
-      <div className="px-4 mb-6">
-        <Accordion type="single" collapsible className="w-full">
-          <AccordionItem value="filters">
-            <AccordionTrigger className="text-base font-semibold" data-testid="accordion-filters">
-              Filters
-            </AccordionTrigger>
-            <AccordionContent>
-              <div className="space-y-6 pt-4">
-                <FilterGroup title="Specialty" options={filterOptions.specialty} filterKey="specialty" />
-                <FilterGroup title="Meeting Type" options={filterOptions.meetingType} filterKey="meetingType" />
-                <FilterGroup title="Location" options={filterOptions.location} filterKey="location" />
-                <FilterGroup title="Cost" options={filterOptions.cost} filterKey="cost" />
+    if (isMobile) {
+      return (
+        <div className="px-4 mb-6">
+          <Accordion type="single" collapsible className="w-full">
+            <AccordionItem value="filters">
+              <div className="flex items-center justify-between mb-3">
+                <AccordionTrigger className="text-base font-semibold cursor-pointer" data-testid="accordion-filters">
+                  Filters
+                </AccordionTrigger>
                 <Button
                   variant="ghost"
                   onClick={onClearAll}
-                  className="w-full bg-[#FFD65A] text-[#1E2A4A] hover:opacity-95"
+                  className="bg-[#FFD65A] text-[#1E2A4A] hover:opacity-95"
                   data-testid="button-clear-filters"
                 >
                   Clear All Filters
                 </Button>
               </div>
-            </AccordionContent>
-          </AccordionItem>
-        </Accordion>
-      </div>
-    );
-  }
+              <AccordionContent>
+                <div className="space-y-6 pt-4">
+                  <FilterGroup title="Specialty" options={filterOptions.specialty} filterKey="specialty" />
+                  <FilterGroup title="Meeting Type" options={filterOptions.meetingType} filterKey="meetingType" />
+                  <FilterGroup title="Location" options={filterOptions.location} filterKey="location" />
+                  <FilterGroup title="Cost" options={filterOptions.cost} filterKey="cost" />
+                  <Button
+                    variant="ghost"
+                    onClick={onClearAll}
+                    className="w-full bg-[#FFD65A] text-[#1E2A4A] hover:opacity-95"
+                    data-testid="button-clear-filters"
+                  >
+                    Clear All Filters
+                  </Button>
+                </div>
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
+        </div>
+      );
+    }
 
   return (
     <Card className="w-full lg:w-72 p-6 sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto">
-      <h2 className="text-xl font-semibold text-foreground mb-6">Filters</h2>
-      <div className="space-y-6">
-        <FilterGroup title="Specialty" options={filterOptions.specialty} filterKey="specialty" />
-        <FilterGroup title="Meeting Type" options={filterOptions.meetingType} filterKey="meetingType" />
-        <FilterGroup title="Location" options={filterOptions.location} filterKey="location" />
-        <FilterGroup title="Cost" options={filterOptions.cost} filterKey="cost" />
-        <Button
-          variant="ghost"
-          onClick={onClearAll}
-          className="w-full bg-[#FFD65A] text-[#1E2A4A] hover:opacity-95"
-          data-testid="button-clear-filters"
-        >
-          Clear All Filters
-        </Button>
-      </div>
+      <Accordion type="single" collapsible className="w-full">
+        <AccordionItem value="filters">
+          <div className="flex items-center justify-between mb-3">
+            <AccordionTrigger className="text-xl font-semibold text-foreground cursor-pointer" data-testid="accordion-filters-desktop">
+              Filters
+            </AccordionTrigger>
+            <Button
+              variant="ghost"
+              onClick={onClearAll}
+              className="bg-[#FFD65A] text-[#1E2A4A] hover:opacity-95"
+              data-testid="button-clear-filters"
+            >
+              Clear All Filters
+            </Button>
+          </div>
+          <AccordionContent>
+            <div className="space-y-6 pt-4">
+              <FilterGroup title="Specialty" options={filterOptions.specialty} filterKey="specialty" />
+              <FilterGroup title="Meeting Type" options={filterOptions.meetingType} filterKey="meetingType" />
+              <FilterGroup title="Location" options={filterOptions.location} filterKey="location" />
+              <FilterGroup title="Cost" options={filterOptions.cost} filterKey="cost" />
+              <Button
+                variant="ghost"
+                onClick={onClearAll}
+                className="w-full bg-[#FFD65A] text-[#1E2A4A] hover:opacity-95"
+                data-testid="button-clear-filters"
+              >
+                Clear All Filters
+              </Button>
+            </div>
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
     </Card>
   );
 }

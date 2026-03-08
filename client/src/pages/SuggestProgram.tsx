@@ -78,7 +78,6 @@ export default function SuggestProgram() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <Card className="p-6">
           <form onSubmit={handleSubmit}>
-            <p className="text-sm text-muted-foreground mb-4">* = required</p>
             <div className="space-y-4">
               <div>
                 <Label>Program / Event Name <span className="text-red-600 ml-1">*</span></Label>

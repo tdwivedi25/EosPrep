@@ -57,7 +57,7 @@ export default function Footer() {
 
             <div className="md:col-span-1">
               <Label className="sr-only">Email</Label>
-              <Input placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
+              <Input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
             </div>
 
             <div className="md:col-span-1">

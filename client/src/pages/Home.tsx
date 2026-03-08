@@ -14,7 +14,27 @@ export default function Home() {
 Discover summer programs, test prep, volunteering opportunities, and college counseling."
         showSearch={false}
       />
-      
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4">
+        <div className="text-center mt-2 mb-4">
+          <h2 className="text-2xl font-semibold">Get Started</h2>
+          <div className="mt-4 flex flex-col sm:flex-row justify-center gap-4 px-4">
+            <Link href="/summer-programs" className="w-full sm:w-auto">
+              <Button size="lg" className="w-full sm:w-auto">Explore Summer Programs</Button>
+            </Link>
+            <Link href="/test-prep" className="w-full sm:w-auto">
+              <Button size="lg" className="w-full sm:w-auto">Explore Test Prep Resources</Button>
+            </Link>
+            <Link href="/volunteering" className="w-full sm:w-auto">
+              <Button size="lg" className="w-full sm:w-auto">Explore Volunteering</Button>
+            </Link>
+            <Link href="/suggest" className="w-full sm:w-auto">
+              <Button size="lg" className="w-full sm:w-auto">Suggest a Program</Button>
+            </Link>
+          </div>
+        </div>
+      </div>
+
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
         <div className="flex flex-col md:flex-row items-center justify-center gap-8">
           <div className="md:w-auto w-full flex items-center justify-center">
@@ -31,17 +51,6 @@ Discover summer programs, test prep, volunteering opportunities, and college cou
               alt="EosPrep overview"
               className="w-full max-w-sm object-contain shadow-md"
             />
-          </div>
-        </div>
-      </section>
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center">
-            <h4 className="text-xl font-semibold">Our Mission</h4>
-                <p className="mt-2 text-base sm:text-lg text-muted-foreground max-w-3xl mx-auto">
-              "To support students in their college prep journey by consolidating academic, testing, and planning
-              resources in one place."
-            </p>
           </div>
         </div>
       </section>
@@ -69,25 +78,6 @@ Discover summer programs, test prep, volunteering opportunities, and college cou
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4">
-        <div className="text-center mt-2 mb-4">
-          <h2 className="text-2xl font-semibold">Get Started</h2>
-          <div className="mt-4 flex flex-col sm:flex-row justify-center gap-4 px-4">
-            <Link href="/summer-programs" className="w-full sm:w-auto">
-              <Button size="lg" className="w-full sm:w-auto">Explore Summer Programs</Button>
-            </Link>
-            <Link href="/test-prep" className="w-full sm:w-auto">
-              <Button size="lg" className="w-full sm:w-auto">Explore Test Prep Resources</Button>
-            </Link>
-          </div>
-          <div className="mt-4">
-            <p className="text-lg text-muted-foreground text-center">
-              Additional resources, including volunteering opportunities and college counseling, are launching soon.
-            </p>
-          </div>
-        </div>
-      </div>
-      
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
         {/* Logo removed per request */}
       </div>
