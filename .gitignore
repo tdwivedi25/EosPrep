@@ -26,3 +26,12 @@ vite.config.ts.*
 *.tar.gz
 # Local Netlify folder
 .netlify
+
+# Replit & AI Agent State
+.local/
+.replit
+replit.md
+attached_assets/
+
+# Build Archives & Dependencies
+dist.zip
