@@ -36,6 +36,9 @@ export default defineConfig({
     emptyOutDir: true,
   },
   server: {
+    proxy: {
+      "/api": "http://localhost:5001", // <-- proxy added so /api calls reach Express
+    },
     fs: {
       strict: true,
       deny: ["**/.*"],

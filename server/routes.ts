@@ -561,7 +561,61 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ error: "Failed to fetch subscribers" });
     }
   });
+  // Counseling API endpoint
+app.get("/api/counseling", async (_req, res) => {
+  try {
+    const baseId = process.env.AIRTABLE_BASE_ID;
+    const tableId = process.env.AIRTABLE_COUNSELING_TABLE_ID;
+    const accessTokenRaw = process.env.AIRTABLE_ACCESS_TOKEN ?? process.env.AIRTABLE_API_KEY;
+    const accessToken = accessTokenRaw?.trim();
 
+    if (!baseId || !accessToken || !tableId) {
+      return res.status(500).json({
+        error: "Airtable configuration missing. Please set AIRTABLE_BASE_ID, AIRTABLE_ACCESS_TOKEN, and AIRTABLE_COUNSELING_TABLE_ID.",
+      });
+    }
+
+    const airtableUrl = `https://api.airtable.com/v0/${baseId}/${encodeURIComponent(tableId)}`;
+    console.log("Fetching counseling data from Airtable:", airtableUrl);
+
+    const response = await fetch(airtableUrl, {
+      headers: { Authorization: `Bearer ${accessToken}` },
+    });
+
+    if (!response.ok) {
+      let bodyText: string | undefined;
+      try {
+        bodyText = await response.clone().text();
+      } catch (e) {
+        bodyText = undefined;
+      }
+      console.error("Airtable counseling API error:", response.status, response.statusText, bodyText || "");
+      return res.status(response.status).json({ error: response.statusText, details: bodyText });
+    }
+
+    const data = await response.json();
+
+    if (!Array.isArray(data.records)) {
+      console.warn("Unexpected Airtable response:", data);
+      return res.status(500).json({ error: "Invalid data structure from Airtable" });
+    }
+
+    const counselors = data.records.map((record: any) => ({
+      id: record.id,
+      counselor: record.fields["Counselor"] || "No counselor listed",
+      organization: record.fields["Organization"] || "N/A",
+      description: record.fields["Description"] || "",
+      website: record.fields["Website"] || "",
+    }));
+
+    console.log(`Fetched ${counselors.length} counselors from Airtable`);
+
+    res.json(counselors);
+  } catch (error) {
+    console.error("Error fetching counseling records:", error);
+    res.status(500).json({ error: "Failed to fetch counseling records from Airtable" });
+  }
+});
   // Contact form endpoint
   app.post("/api/contact", async (req, res) => {
     try {
@@ -621,3 +675,4 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   return httpServer;
 }
+  

@@ -2,7 +2,6 @@ import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-// logo removed from Home screen
 
 export default function Home() {
   return (
@@ -28,11 +27,18 @@ Discover summer programs, test prep, volunteering opportunities, and college cou
             <Link href="/volunteering" className="w-full sm:w-auto">
               <Button size="lg" className="w-full sm:w-auto">Explore Volunteering</Button>
             </Link>
-            <Link href="/suggest" className="w-full sm:w-auto">
-              <Button size="lg" className="w-full sm:w-auto">Suggest a Program</Button>
+            <Link href="/counseling" className="w-full sm:w-auto">
+              <Button size="lg" className="w-full sm:w-auto">Explore College Counseling</Button>
             </Link>
           </div>
         </div>
+      </div>
+
+      {/* Social Proof */}
+      <div className="text-center py-4">
+        <p className="text-base sm:text-lg" style={{ color: 'var(--body-color)' }}>
+          <span className="font-extrabold text-4xl" style={{ color: 'var(--heading-color)' }}>6,900+</span> Students Reached&nbsp;&nbsp;|&nbsp;&nbsp;<span className="font-extrabold text-4xl" style={{ color: 'var(--heading-color)' }}>23,000+</span> Resource Views&nbsp;&nbsp;|&nbsp;&nbsp;New Resources Added Weekly
+        </p>
       </div>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
@@ -41,7 +47,7 @@ Discover summer programs, test prep, volunteering opportunities, and college cou
             <div className="max-w-md">
               <h3 className="text-2xl font-semibold text-center">What is EosPrep?</h3>
               <p className="mt-3 text-base sm:text-lg text-muted-foreground text-left">
-                EosPrep, named for "Eos," meaning "dawn," is a free, student-led platform that helps high schoolers begin their college-prep journey with clarity and a fresh start. Today’s students juggle SAT/ACT prep, volunteering, summer program searches, and applications, often with limited guidance, and EosPrep brings curated resources and practical tools together in one hub so students can plan, discover, and move forward with confidence.
+                EosPrep, named for "Eos," meaning "dawn," is a free, student-led platform that helps high schoolers begin their college-prep journey with clarity and a fresh start. Today's students juggle SAT/ACT prep, volunteering, summer program searches, and applications, often with limited guidance, and EosPrep brings curated resources and practical tools together in one hub so students can plan, discover, and move forward with confidence.
               </p>
             </div>
           </div>
@@ -67,7 +73,6 @@ Discover summer programs, test prep, volunteering opportunities, and college cou
                   <li><strong>Student-Focused</strong>: Built by students for students, designed to match real high school needs.</li>
                 </ul>
               </div>
-
               <img
                 src="/Compass.png"
                 alt="Compass icon"
