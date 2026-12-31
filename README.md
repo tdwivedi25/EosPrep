@@ -17,9 +17,9 @@ EosPrep is built around a three-layer architecture designed to minimize manual d
 
 • **`client/`**: React + TypeScript frontend featuring a sticky multi-attribute filter sidebar (`FilterSidebar.tsx`, `CounselingFilterSidebar.tsx`, `TestPrepFilterSidebar.tsx`, `VolunteeringFilterSidebar.tsx`), full-width structured resource cards (`ProgramCard.tsx`), and shadcn/ui components.
 
-• **`server/:`** Node.js and Express server (`routes.ts`, `storage.ts`) handling API endpoints, data fetching, user program suggestions, and subscriber workflows.
+• **`server/`**: Node.js and Express server (`routes.ts`, `storage.ts`) handling API endpoints, data fetching, user program suggestions, and subscriber workflows.
 
-• **`shared/:`** Shared TypeScript types and Drizzle/Zod validation schemas (`schema.ts`) ensuring end-to-end type safety between client and server.
+• **`shared/`**: Shared TypeScript types and Drizzle/Zod validation schemas (`schema.ts`) ensuring end-to-end type safety between client and server.
 
 
 ## Key Engineering & Design Iterations
